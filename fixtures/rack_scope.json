@@ -1,0 +1,197 @@
+[
+  {
+    "command": "lanes",
+    "input": {
+      "event_id": "channel-a",
+      "op": "channel",
+      "id": "a",
+      "frequency_limit": 8
+    }
+  },
+  {
+    "command": "lanes",
+    "input": {
+      "event_id": "channel-b",
+      "op": "channel",
+      "id": "b",
+      "frequency_limit": 8
+    }
+  },
+  {
+    "command": "lanes",
+    "input": {
+      "event_id": "channel-c",
+      "op": "channel",
+      "id": "c",
+      "frequency_limit": 8
+    }
+  },
+  {
+    "command": "lanes",
+    "input": {
+      "event_id": "channel-d",
+      "op": "channel",
+      "id": "d",
+      "frequency_limit": 8
+    }
+  },
+  {
+    "command": "scope",
+    "input": {
+      "event_id": "couple-ab-10",
+      "op": "couple",
+      "left": "a",
+      "right": "b",
+      "frequency_sum": 10
+    }
+  },
+  {
+    "command": "scope",
+    "input": {
+      "event_id": "couple-bc-9",
+      "op": "couple",
+      "left": "b",
+      "right": "c",
+      "frequency_sum": 9
+    }
+  },
+  {
+    "command": "scope",
+    "input": {
+      "event_id": "couple-bd-9",
+      "op": "couple",
+      "left": "b",
+      "right": "d",
+      "frequency_sum": 9
+    }
+  },
+  {
+    "command": "lanes",
+    "input": {
+      "event_id": "program-0",
+      "op": "program",
+      "id": "r",
+      "if_revision": 0,
+      "settings": [
+        {
+          "test": "x",
+          "channel": "a",
+          "band": 6
+        },
+        {
+          "test": "y",
+          "channel": "b",
+          "band": 4
+        },
+        {
+          "test": "z",
+          "channel": "c",
+          "band": 3
+        }
+      ]
+    }
+  },
+  {
+    "command": "scope",
+    "input": {
+      "event_id": "sweep-0",
+      "op": "sweep",
+      "id": "sweep-0",
+      "run": "r",
+      "revision": 1
+    }
+  },
+  {
+    "command": "lanes",
+    "input": {
+      "event_id": "program-1",
+      "op": "program",
+      "id": "r",
+      "if_revision": 1,
+      "settings": [
+        {
+          "test": "x",
+          "channel": "a",
+          "band": 6
+        },
+        {
+          "test": "y",
+          "channel": "c",
+          "band": 4
+        },
+        {
+          "test": "z",
+          "channel": "d",
+          "band": 3
+        }
+      ]
+    }
+  },
+  {
+    "command": "scope",
+    "input": {
+      "event_id": "sweep-1",
+      "op": "sweep",
+      "id": "sweep-1",
+      "run": "r",
+      "revision": 2
+    }
+  },
+  {
+    "command": "lanes",
+    "input": {
+      "event_id": "program-2",
+      "op": "program",
+      "id": "r",
+      "if_revision": 2,
+      "settings": [
+        {
+          "test": "x",
+          "channel": "d",
+          "band": 6
+        },
+        {
+          "test": "y",
+          "channel": "b",
+          "band": 4
+        }
+      ]
+    }
+  },
+  {
+    "command": "scope",
+    "input": {
+      "event_id": "sweep-2",
+      "op": "sweep",
+      "id": "sweep-2",
+      "run": "r",
+      "revision": 3
+    }
+  },
+  {
+    "command": "lanes",
+    "input": {
+      "event_id": "program-3",
+      "op": "program",
+      "id": "r",
+      "if_revision": 3,
+      "settings": [
+        {
+          "test": "z",
+          "channel": "c",
+          "band": 3
+        }
+      ]
+    }
+  },
+  {
+    "command": "scope",
+    "input": {
+      "event_id": "sweep-3",
+      "op": "sweep",
+      "id": "sweep-3",
+      "run": "r",
+      "revision": 4
+    }
+  }
+]
