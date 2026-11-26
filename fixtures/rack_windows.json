@@ -1,0 +1,243 @@
+[
+  {
+    "command": "lanes",
+    "input": {
+      "event_id": "channel-a",
+      "op": "channel",
+      "id": "a",
+      "frequency_limit": 8
+    }
+  },
+  {
+    "command": "lanes",
+    "input": {
+      "event_id": "channel-b",
+      "op": "channel",
+      "id": "b",
+      "frequency_limit": 8
+    }
+  },
+  {
+    "command": "lanes",
+    "input": {
+      "event_id": "channel-c",
+      "op": "channel",
+      "id": "c",
+      "frequency_limit": 8
+    }
+  },
+  {
+    "command": "lanes",
+    "input": {
+      "event_id": "channel-d",
+      "op": "channel",
+      "id": "d",
+      "frequency_limit": 8
+    }
+  },
+  {
+    "command": "scope",
+    "input": {
+      "event_id": "couple-ab-10",
+      "op": "couple",
+      "left": "a",
+      "right": "b",
+      "frequency_sum": 10
+    }
+  },
+  {
+    "command": "scope",
+    "input": {
+      "event_id": "couple-bc-9",
+      "op": "couple",
+      "left": "b",
+      "right": "c",
+      "frequency_sum": 9
+    }
+  },
+  {
+    "command": "scope",
+    "input": {
+      "event_id": "couple-bd-9",
+      "op": "couple",
+      "left": "b",
+      "right": "d",
+      "frequency_sum": 9
+    }
+  },
+  {
+    "command": "scope",
+    "input": {
+      "event_id": "couple-cd-9",
+      "op": "couple",
+      "left": "c",
+      "right": "d",
+      "frequency_sum": 9
+    }
+  },
+  {
+    "command": "lanes",
+    "input": {
+      "event_id": "legacy-all-program",
+      "op": "program",
+      "id": "legacy-all",
+      "if_revision": 0,
+      "settings": [
+        {
+          "test": "x",
+          "channel": "d",
+          "band": 6
+        },
+        {
+          "test": "y",
+          "channel": "b",
+          "band": 4
+        },
+        {
+          "test": "z",
+          "channel": "c",
+          "band": 3
+        }
+      ]
+    }
+  },
+  {
+    "command": "scope",
+    "input": {
+      "event_id": "legacy-all-sweep",
+      "op": "sweep",
+      "id": "legacy-all-sweep",
+      "run": "legacy-all",
+      "revision": 1
+    }
+  },
+  {
+    "command": "lanes",
+    "input": {
+      "event_id": "clear-all-program",
+      "op": "program",
+      "id": "clear-all",
+      "if_revision": 0,
+      "settings": [
+        {
+          "test": "x",
+          "channel": "a",
+          "band": 6
+        },
+        {
+          "test": "y",
+          "channel": "c",
+          "band": 4
+        },
+        {
+          "test": "z",
+          "channel": "d",
+          "band": 3
+        }
+      ]
+    }
+  },
+  {
+    "command": "scope",
+    "input": {
+      "event_id": "clear-all-sweep",
+      "op": "sweep",
+      "id": "clear-all-sweep",
+      "run": "clear-all",
+      "revision": 1
+    }
+  },
+  {
+    "command": "lanes",
+    "input": {
+      "event_id": "window-a-program",
+      "op": "program",
+      "id": "window-a",
+      "if_revision": 0,
+      "settings": [
+        {
+          "test": "x",
+          "channel": "d",
+          "band": 6
+        },
+        {
+          "test": "y",
+          "channel": "b",
+          "band": 4
+        }
+      ]
+    }
+  },
+  {
+    "command": "scope",
+    "input": {
+      "event_id": "window-a-sweep",
+      "op": "sweep",
+      "id": "window-a-sweep",
+      "run": "window-a",
+      "revision": 1
+    }
+  },
+  {
+    "command": "lanes",
+    "input": {
+      "event_id": "window-b-program",
+      "op": "program",
+      "id": "window-b",
+      "if_revision": 0,
+      "settings": [
+        {
+          "test": "z",
+          "channel": "c",
+          "band": 3
+        }
+      ]
+    }
+  },
+  {
+    "command": "scope",
+    "input": {
+      "event_id": "window-b-sweep",
+      "op": "sweep",
+      "id": "window-b-sweep",
+      "run": "window-b",
+      "revision": 1
+    }
+  },
+  {
+    "command": "lanes",
+    "input": {
+      "event_id": "greedy-program",
+      "op": "program",
+      "id": "greedy",
+      "if_revision": 0,
+      "settings": [
+        {
+          "test": "x",
+          "channel": "a",
+          "band": 6
+        },
+        {
+          "test": "y",
+          "channel": "b",
+          "band": 4
+        },
+        {
+          "test": "z",
+          "channel": "c",
+          "band": 3
+        }
+      ]
+    }
+  },
+  {
+    "command": "scope",
+    "input": {
+      "event_id": "greedy-sweep",
+      "op": "sweep",
+      "id": "greedy-sweep",
+      "run": "greedy",
+      "revision": 1
+    }
+  }
+]
