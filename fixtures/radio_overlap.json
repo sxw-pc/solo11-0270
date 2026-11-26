@@ -1,0 +1,172 @@
+[
+  {
+    "command": "callsigns",
+    "input": {
+      "event_id": "load-0",
+      "op": "load",
+      "id": "rack",
+      "if_generation": 0,
+      "signs": [
+        {
+          "crew": "A",
+          "station": "east",
+          "code": "000"
+        },
+        {
+          "crew": "B",
+          "station": "west",
+          "code": "011"
+        },
+        {
+          "crew": "C",
+          "station": "west",
+          "code": "101"
+        }
+      ]
+    }
+  },
+  {
+    "command": "radio",
+    "input": {
+      "event_id": "before-no-station",
+      "op": "hear",
+      "id": "before-no-station",
+      "board": "rack",
+      "heard": "?11"
+    }
+  },
+  {
+    "command": "callsigns",
+    "input": {
+      "event_id": "load-1",
+      "op": "load",
+      "id": "rack",
+      "if_generation": 1,
+      "signs": [
+        {
+          "crew": "A",
+          "station": "east",
+          "code": "000"
+        },
+        {
+          "crew": "B",
+          "station": "west",
+          "code": "011"
+        },
+        {
+          "crew": "C",
+          "station": "west",
+          "code": "101"
+        },
+        {
+          "crew": "D",
+          "station": "east",
+          "code": "111"
+        }
+      ]
+    }
+  },
+  {
+    "command": "radio",
+    "input": {
+      "event_id": "after-no-station",
+      "op": "hear",
+      "id": "after-no-station",
+      "board": "rack",
+      "heard": "?11"
+    }
+  },
+  {
+    "command": "radio",
+    "input": {
+      "event_id": "after-east",
+      "op": "hear",
+      "id": "after-east",
+      "board": "rack",
+      "heard": "?11",
+      "station": "east"
+    }
+  },
+  {
+    "command": "radio",
+    "input": {
+      "event_id": "after-west",
+      "op": "hear",
+      "id": "after-west",
+      "board": "rack",
+      "heard": "?11",
+      "station": "west"
+    }
+  },
+  {
+    "command": "radio",
+    "input": {
+      "event_id": "other-loss",
+      "op": "hear",
+      "id": "other-loss",
+      "board": "rack",
+      "heard": "1?1"
+    }
+  },
+  {
+    "command": "callsigns",
+    "input": {
+      "event_id": "load-2",
+      "op": "load",
+      "id": "rack",
+      "if_generation": 2,
+      "signs": [
+        {
+          "crew": "A",
+          "station": "east",
+          "code": "000"
+        },
+        {
+          "crew": "B",
+          "station": "west",
+          "code": "022"
+        },
+        {
+          "crew": "C",
+          "station": "west",
+          "code": "202"
+        },
+        {
+          "crew": "D",
+          "station": "east",
+          "code": "111"
+        }
+      ]
+    }
+  },
+  {
+    "command": "radio",
+    "input": {
+      "event_id": "final-no-station",
+      "op": "hear",
+      "id": "final-no-station",
+      "board": "rack",
+      "heard": "?11"
+    }
+  },
+  {
+    "command": "radio",
+    "input": {
+      "event_id": "final-B",
+      "op": "hear",
+      "id": "final-B",
+      "board": "rack",
+      "heard": "?22"
+    }
+  },
+  {
+    "command": "radio",
+    "input": {
+      "event_id": "final-C",
+      "op": "hear",
+      "id": "final-C",
+      "board": "rack",
+      "heard": "2?2"
+    }
+  }
+]
