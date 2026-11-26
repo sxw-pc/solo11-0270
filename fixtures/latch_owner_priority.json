@@ -1,0 +1,161 @@
+[
+  {
+    "command": "latches",
+    "input": {
+      "event_id": "job-C",
+      "op": "job",
+      "id": "C",
+      "priority": 10,
+      "remaining": 2
+    }
+  },
+  {
+    "command": "latches",
+    "input": {
+      "event_id": "job-B",
+      "op": "job",
+      "id": "B",
+      "priority": 2,
+      "remaining": 1
+    }
+  },
+  {
+    "command": "latches",
+    "input": {
+      "event_id": "job-M",
+      "op": "job",
+      "id": "M",
+      "priority": 7,
+      "remaining": 3
+    }
+  },
+  {
+    "command": "latches",
+    "input": {
+      "event_id": "job-A",
+      "op": "job",
+      "id": "A",
+      "priority": 9,
+      "remaining": 1
+    }
+  },
+  {
+    "command": "latches",
+    "input": {
+      "event_id": "job-D",
+      "op": "job",
+      "id": "D",
+      "priority": 8,
+      "remaining": 1
+    }
+  },
+  {
+    "command": "latches",
+    "input": {
+      "event_id": "lock-C-outer",
+      "op": "lock",
+      "id": "C",
+      "latch": "outer"
+    }
+  },
+  {
+    "command": "latches",
+    "input": {
+      "event_id": "lock-B-inner",
+      "op": "lock",
+      "id": "B",
+      "latch": "inner"
+    }
+  },
+  {
+    "command": "latches",
+    "input": {
+      "event_id": "lock-B-outer",
+      "op": "lock",
+      "id": "B",
+      "latch": "outer"
+    }
+  },
+  {
+    "command": "latches",
+    "input": {
+      "event_id": "lock-A-inner",
+      "op": "lock",
+      "id": "A",
+      "latch": "inner"
+    }
+  },
+  {
+    "command": "latches",
+    "input": {
+      "event_id": "lock-D-outer",
+      "op": "lock",
+      "id": "D",
+      "latch": "outer"
+    }
+  },
+  {
+    "command": "cpu",
+    "input": {
+      "event_id": "tick-0",
+      "op": "tick",
+      "tick": 0
+    }
+  },
+  {
+    "command": "cpu",
+    "input": {
+      "event_id": "tick-1",
+      "op": "tick",
+      "tick": 1
+    }
+  },
+  {
+    "command": "cpu",
+    "input": {
+      "event_id": "tick-2",
+      "op": "tick",
+      "tick": 2
+    }
+  },
+  {
+    "command": "cpu",
+    "input": {
+      "event_id": "tick-3",
+      "op": "tick",
+      "tick": 3
+    }
+  },
+  {
+    "command": "cpu",
+    "input": {
+      "event_id": "tick-4",
+      "op": "tick",
+      "tick": 4
+    }
+  },
+  {
+    "command": "cpu",
+    "input": {
+      "event_id": "tick-5",
+      "op": "tick",
+      "tick": 5
+    }
+  },
+  {
+    "command": "cpu",
+    "input": {
+      "event_id": "tick-6",
+      "op": "tick",
+      "tick": 6
+    }
+  },
+  {
+    "command": "cpu",
+    "input": {
+      "event_id": "tick-7",
+      "op": "tick",
+      "tick": 7
+    }
+  }
+]
