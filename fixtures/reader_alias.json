@@ -1,0 +1,97 @@
+[
+  {
+    "command": "reader",
+    "input": {
+      "event_id": "t1",
+      "op": "tape",
+      "id": "t1",
+      "frames": [
+        "P",
+        "Q",
+        "R",
+        "S"
+      ]
+    }
+  },
+  {
+    "command": "reader",
+    "input": {
+      "event_id": "A",
+      "op": "open",
+      "id": "A",
+      "tape": "t1"
+    }
+  },
+  {
+    "command": "reader",
+    "input": {
+      "event_id": "B",
+      "op": "alias",
+      "id": "B",
+      "source": "A"
+    }
+  },
+  {
+    "command": "frames",
+    "input": {
+      "event_id": "first-A",
+      "op": "play",
+      "id": "first-A",
+      "handle": "A"
+    }
+  },
+  {
+    "command": "frames",
+    "input": {
+      "event_id": "first-B",
+      "op": "play",
+      "id": "first-B",
+      "handle": "B"
+    }
+  },
+  {
+    "command": "reader",
+    "input": {
+      "event_id": "C",
+      "op": "open",
+      "id": "C",
+      "tape": "t1"
+    }
+  },
+  {
+    "command": "reader",
+    "input": {
+      "event_id": "reset-C",
+      "op": "seek",
+      "id": "C",
+      "position": 0
+    }
+  },
+  {
+    "command": "frames",
+    "input": {
+      "event_id": "first-C",
+      "op": "play",
+      "id": "first-C",
+      "handle": "C"
+    }
+  },
+  {
+    "command": "frames",
+    "input": {
+      "event_id": "second-A",
+      "op": "play",
+      "id": "second-A",
+      "handle": "A"
+    }
+  },
+  {
+    "command": "frames",
+    "input": {
+      "event_id": "second-C",
+      "op": "play",
+      "id": "second-C",
+      "handle": "C"
+    }
+  }
+]
