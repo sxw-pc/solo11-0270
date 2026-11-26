@@ -1,0 +1,118 @@
+[
+  {
+    "command": "dictionary",
+    "input": {
+      "event_id": "dict-A",
+      "op": "publish",
+      "id": "A",
+      "hex": "b29d861221ca7c2e79fefb6889915d535b5581fd7dff433197b81d3b6351047d657b49594184950234c415d28761a6672bd45be61c44d4dda175df83e7e6775208a737f6266ece65c9e6e3d684799dd4ffee8486e2b12f7918ede0226f8d23fe"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "event_id": "pack-P",
+      "op": "pack",
+      "id": "P",
+      "hex": "b29d861221ca7c2e79fefb6889915d535b5581fd7dff433197b81d3b6351047d657b49594184950234c415d28761a667",
+      "dictionary": "A"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "event_id": "pack-Q",
+      "op": "pack",
+      "id": "Q",
+      "hex": "2bd45be61c44d4dda175df83e7e6775208a737f6266ece65c9e6e3d684799dd4ffee8486e2b12f7918ede0226f8d23fe",
+      "dictionary": "A"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "event_id": "pack-H",
+      "op": "pack",
+      "id": "H",
+      "hex": "ba975b6d918e1285fa1eb084294968545e57880046ce099ced378306935084ab386664f9cad73eb0a8a13e24c78f4c7a",
+      "dictionary": "A"
+    }
+  },
+  {
+    "command": "dictionary",
+    "input": {
+      "event_id": "dict-B",
+      "op": "publish",
+      "id": "B",
+      "hex": "b29d861221ca7c2e79fefb6889915d535b5581fd7dff433197b81d3b6351047d657b49594184950234c415d28761a667ba975b6d918e1285fa1eb084294968545e57880046ce099ced378306935084ab386664f9cad73eb0a8a13e24c78f4c7a"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "event_id": "B-repack-H",
+      "op": "repack",
+      "id": "H",
+      "dictionary": "B",
+      "revision": 1
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "event_id": "B-repack-P",
+      "op": "repack",
+      "id": "P",
+      "dictionary": "B",
+      "revision": 1
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "event_id": "B-repack-Q",
+      "op": "repack",
+      "id": "Q",
+      "dictionary": "B",
+      "revision": 1
+    }
+  },
+  {
+    "command": "dictionary",
+    "input": {
+      "event_id": "evict-A",
+      "op": "evict",
+      "id": "A"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "event_id": "B-deliver-P",
+      "op": "deliver",
+      "id": "P",
+      "budget": 8,
+      "receipt": "B-P"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "event_id": "B-deliver-Q",
+      "op": "deliver",
+      "id": "Q",
+      "budget": 8,
+      "receipt": "B-Q"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "event_id": "B-deliver-H",
+      "op": "deliver",
+      "id": "H",
+      "budget": 8,
+      "receipt": "B-H"
+    }
+  }
+]

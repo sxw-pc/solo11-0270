@@ -5,6 +5,7 @@ from .store import one
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS cache_blocks(id TEXT PRIMARY KEY, route TEXT, stream BLOB NOT NULL, revision INTEGER);
+CREATE TABLE IF NOT EXISTS block_deliveries(id TEXT PRIMARY KEY, block TEXT, revision INTEGER, output BLOB, wire_bytes INTEGER);
 """
 
 
@@ -32,6 +33,15 @@ def handle(db, command):
     ident = command['id']
     op = command['op']
     old = one(db, 'SELECT * FROM cache_blocks WHERE id=?', (ident,))
+    if op == 'deliver':
+        if not old or len(old['stream']) > command['budget']:
+            return {'decision': 'wire_budget_exceeded' if old else 'block_missing'}
+        if one(db, 'SELECT id FROM block_deliveries WHERE id=?', (command['receipt'],)):
+            return {'decision': 'delivery_exists'}
+        output = decode(old['stream'], codec(db, old['route']))
+        db.execute('INSERT INTO block_deliveries VALUES (?,?,?,?,?)',
+                   (command['receipt'], ident, old['revision'], output, len(old['stream'])))
+        return {'decision': 'block_delivered', 'receipt': command['receipt'], 'wire_bytes': len(old['stream'])}
     if op == 'read':
         if not old:
             return {'decision': 'block_missing'}
