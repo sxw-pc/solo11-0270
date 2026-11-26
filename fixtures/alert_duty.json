@@ -1,0 +1,319 @@
+[
+  {
+    "command": "topology",
+    "input": {
+      "op": "domain-register",
+      "event_id": "n1",
+      "node": "n1",
+      "zone": "west",
+      "uid": "n1-uid",
+      "generation": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "op": "domain-register",
+      "event_id": "n2",
+      "node": "n2",
+      "zone": "east",
+      "uid": "n2-uid",
+      "generation": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "op": "replica-observe",
+      "event_id": "a",
+      "id": "a",
+      "uid": "a-uid",
+      "service": "catalog",
+      "node": "n1",
+      "node_uid": "n1-uid",
+      "ready": true,
+      "generation": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "op": "replica-observe",
+      "event_id": "b",
+      "id": "b",
+      "uid": "b-uid",
+      "service": "catalog",
+      "node": "n1",
+      "node_uid": "n1-uid",
+      "ready": true,
+      "generation": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "op": "replica-observe",
+      "event_id": "c",
+      "id": "c",
+      "uid": "c-uid",
+      "service": "catalog",
+      "node": "n2",
+      "node_uid": "n2-uid",
+      "ready": true,
+      "generation": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "op": "replica-observe",
+      "event_id": "spare",
+      "id": "spare",
+      "uid": "spare-uid",
+      "service": "catalog",
+      "node": "n2",
+      "node_uid": "n2-uid",
+      "ready": true,
+      "generation": 1
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "contract",
+      "event_id": "budget",
+      "service": "catalog",
+      "min_available": 1,
+      "max_parallel": 3
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "availability-hold",
+      "event_id": "hold-a",
+      "id": "h-a",
+      "case": "case-a",
+      "service": "catalog",
+      "source": "a"
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "availability-hold",
+      "event_id": "hold-b",
+      "id": "h-b",
+      "case": "case-b",
+      "service": "catalog",
+      "source": "b"
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "availability-hold",
+      "event_id": "hold-c",
+      "id": "h-c",
+      "case": "case-c",
+      "service": "catalog",
+      "source": "c"
+    }
+  },
+  {
+    "command": "duty",
+    "input": {
+      "op": "team-enroll",
+      "event_id": "enroll-U",
+      "team": "U",
+      "service": "catalog",
+      "revision": 1,
+      "seats": 1,
+      "holds": [
+        "h-a",
+        "h-b"
+      ]
+    }
+  },
+  {
+    "command": "duty",
+    "input": {
+      "op": "team-enroll",
+      "event_id": "enroll-V",
+      "team": "V",
+      "service": "catalog",
+      "revision": 1,
+      "seats": 1,
+      "holds": [
+        "h-b",
+        "h-c"
+      ]
+    }
+  },
+  {
+    "command": "duty",
+    "input": {
+      "op": "team-roster",
+      "event_id": "roster-initial",
+      "service": "catalog"
+    }
+  },
+  {
+    "command": "signals",
+    "input": {
+      "op": "window-open",
+      "event_id": "open-split",
+      "id": "split",
+      "service": "catalog",
+      "members": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  },
+  {
+    "command": "signals",
+    "input": {
+      "op": "probe-report",
+      "event_id": "probe-p",
+      "window": "split",
+      "probe": "p",
+      "members": [
+        "a",
+        "b"
+      ],
+      "failed": 1
+    }
+  },
+  {
+    "command": "signals",
+    "input": {
+      "op": "probe-report",
+      "event_id": "probe-q",
+      "window": "split",
+      "probe": "q",
+      "members": [
+        "b",
+        "c"
+      ],
+      "failed": 1
+    }
+  },
+  {
+    "command": "signals",
+    "input": {
+      "op": "window-read",
+      "event_id": "read-split",
+      "window": "split"
+    }
+  },
+  {
+    "command": "signals",
+    "input": {
+      "op": "window-open",
+      "event_id": "open-shared-first",
+      "id": "shared-first",
+      "service": "catalog",
+      "members": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  },
+  {
+    "command": "signals",
+    "input": {
+      "op": "probe-report",
+      "event_id": "probe-r",
+      "window": "shared-first",
+      "probe": "r",
+      "members": [
+        "b"
+      ],
+      "failed": 1
+    }
+  },
+  {
+    "command": "signals",
+    "input": {
+      "op": "probe-report",
+      "event_id": "probe-s",
+      "window": "shared-first",
+      "probe": "s",
+      "members": [
+        "a",
+        "c"
+      ],
+      "failed": 1
+    }
+  },
+  {
+    "command": "signals",
+    "input": {
+      "op": "window-read",
+      "event_id": "read-shared-first",
+      "window": "shared-first"
+    }
+  },
+  {
+    "command": "signals",
+    "input": {
+      "op": "probe-report",
+      "event_id": "probe-t",
+      "window": "split",
+      "probe": "t",
+      "members": [
+        "b"
+      ],
+      "failed": 0
+    }
+  },
+  {
+    "command": "signals",
+    "input": {
+      "op": "window-read",
+      "event_id": "read-narrowed",
+      "window": "split"
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "budget-release",
+      "event_id": "release-a",
+      "hold": "h-a"
+    }
+  },
+  {
+    "command": "duty",
+    "input": {
+      "op": "team-roster",
+      "event_id": "roster-released",
+      "service": "catalog"
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "op": "replica-observe",
+      "event_id": "observe-c-2",
+      "id": "c",
+      "uid": "c-uid",
+      "service": "catalog",
+      "node": "n2",
+      "node_uid": "n2-uid",
+      "ready": false,
+      "generation": 2
+    }
+  },
+  {
+    "command": "signals",
+    "input": {
+      "op": "window-read",
+      "event_id": "read-stale",
+      "window": "split"
+    }
+  }
+]

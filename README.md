@@ -10,3 +10,12 @@
 
 三个独立命令：`python -m spreadcourt topology --db state.sqlite --fixture fixtures/topology_normal.json`, `python -m spreadcourt budget --db state.sqlite --fixture fixtures/budget_normal.json`, `python -m spreadcourt rebalance --db state.sqlite --fixture fixtures/rebalance_normal.json`。
 回放 `python -m spreadcourt replay --db state.sqlite`；测试 `python -m unittest discover -s tests -v`。
+
+## 本地告警演练记录
+
+`signals window-open` 固定就绪副本身份，`probe-report` 记录同一采样窗内某个副本组的故障数量，`window-read` 返回尚可使用的读数。读数组之间可以有重叠。`duty team-enroll` 记录以维护预留为依据的队伍席位。`team-roster` 根据仍有效的维护预留和就绪副本身份返回当前可受理范围。
+
+```text
+python -B -m spreadcourt signals --db exercise.sqlite --fixture fixtures/alert_duty.json
+python -B -m spreadcourt replay --db exercise.sqlite
+```
