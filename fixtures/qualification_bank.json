@@ -1,0 +1,214 @@
+[
+  {
+    "command": "carousel",
+    "input": {
+      "event_id": "load-p",
+      "op": "load",
+      "id": "p",
+      "capacity": 3,
+      "cells": [
+        {
+          "target": "X",
+          "outcome": "p",
+          "stride": 1
+        },
+        {
+          "target": "blank",
+          "outcome": "idle",
+          "stride": 1
+        },
+        {
+          "target": "Y",
+          "outcome": "ok",
+          "stride": 1
+        },
+        {
+          "target": "Y",
+          "outcome": "busy",
+          "stride": 1
+        }
+      ]
+    }
+  },
+  {
+    "command": "qualification",
+    "input": {
+      "event_id": "p-x",
+      "op": "read",
+      "id": "p-x",
+      "rig": "p"
+    }
+  },
+  {
+    "command": "carousel",
+    "input": {
+      "event_id": "p-step",
+      "op": "step",
+      "id": "p"
+    }
+  },
+  {
+    "command": "qualification",
+    "input": {
+      "event_id": "p-y",
+      "op": "read",
+      "id": "p-y",
+      "rig": "p"
+    }
+  },
+  {
+    "command": "carousel",
+    "input": {
+      "event_id": "load-q",
+      "op": "load",
+      "id": "q",
+      "capacity": 3,
+      "cells": [
+        {
+          "target": "X",
+          "outcome": "q",
+          "stride": 2
+        },
+        {
+          "target": "blank",
+          "outcome": "idle",
+          "stride": 1
+        },
+        {
+          "target": "Y",
+          "outcome": "ok",
+          "stride": 1
+        },
+        {
+          "target": "Y",
+          "outcome": "busy",
+          "stride": 1
+        }
+      ]
+    }
+  },
+  {
+    "command": "qualification",
+    "input": {
+      "event_id": "q-x",
+      "op": "read",
+      "id": "q-x",
+      "rig": "q"
+    }
+  },
+  {
+    "command": "qualification",
+    "input": {
+      "event_id": "q-y",
+      "op": "read",
+      "id": "q-y",
+      "rig": "q"
+    }
+  },
+  {
+    "command": "carousel",
+    "input": {
+      "event_id": "load-wrong-p",
+      "op": "load",
+      "id": "wrong-p",
+      "capacity": 3,
+      "cells": [
+        {
+          "target": "X",
+          "outcome": "p",
+          "stride": 1
+        },
+        {
+          "target": "blank",
+          "outcome": "idle",
+          "stride": 1
+        },
+        {
+          "target": "Y",
+          "outcome": "ok",
+          "stride": 1
+        },
+        {
+          "target": "Y",
+          "outcome": "busy",
+          "stride": 1
+        }
+      ]
+    }
+  },
+  {
+    "command": "qualification",
+    "input": {
+      "event_id": "wrong-p-x",
+      "op": "read",
+      "id": "wrong-p-x",
+      "rig": "wrong-p"
+    }
+  },
+  {
+    "command": "qualification",
+    "input": {
+      "event_id": "wrong-p-y",
+      "op": "read",
+      "id": "wrong-p-y",
+      "rig": "wrong-p"
+    }
+  },
+  {
+    "command": "carousel",
+    "input": {
+      "event_id": "load-wrong-q",
+      "op": "load",
+      "id": "wrong-q",
+      "capacity": 3,
+      "cells": [
+        {
+          "target": "X",
+          "outcome": "q",
+          "stride": 2
+        },
+        {
+          "target": "blank",
+          "outcome": "idle",
+          "stride": 1
+        },
+        {
+          "target": "Y",
+          "outcome": "ok",
+          "stride": 1
+        },
+        {
+          "target": "Y",
+          "outcome": "busy",
+          "stride": 1
+        }
+      ]
+    }
+  },
+  {
+    "command": "qualification",
+    "input": {
+      "event_id": "wrong-q-x",
+      "op": "read",
+      "id": "wrong-q-x",
+      "rig": "wrong-q"
+    }
+  },
+  {
+    "command": "carousel",
+    "input": {
+      "event_id": "wrong-q-step",
+      "op": "step",
+      "id": "wrong-q"
+    }
+  },
+  {
+    "command": "qualification",
+    "input": {
+      "event_id": "wrong-q-y",
+      "op": "read",
+      "id": "wrong-q-y",
+      "rig": "wrong-q"
+    }
+  }
+]
