@@ -1,0 +1,112 @@
+[
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "na1",
+      "op": "domain-register",
+      "node": "a1",
+      "uid": "na1",
+      "zone": "a",
+      "generation": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "na2",
+      "op": "domain-register",
+      "node": "a2",
+      "uid": "na2",
+      "zone": "a",
+      "generation": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "na3",
+      "op": "domain-register",
+      "node": "a3",
+      "uid": "na3",
+      "zone": "a",
+      "generation": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "nb1",
+      "op": "domain-register",
+      "node": "b1",
+      "uid": "nb1",
+      "zone": "b",
+      "generation": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "r1",
+      "op": "replica-observe",
+      "id": "r1",
+      "service": "svc",
+      "uid": "u1",
+      "node": "a1",
+      "node_uid": "na1",
+      "ready": true,
+      "generation": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "r2",
+      "op": "replica-observe",
+      "id": "r2",
+      "service": "svc",
+      "uid": "u2",
+      "node": "a2",
+      "node_uid": "na2",
+      "ready": true,
+      "generation": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "r3",
+      "op": "replica-observe",
+      "id": "r3",
+      "service": "svc",
+      "uid": "u3",
+      "node": "a3",
+      "node_uid": "na3",
+      "ready": true,
+      "generation": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "r4",
+      "op": "replica-observe",
+      "id": "r4",
+      "service": "svc",
+      "uid": "u4",
+      "node": "b1",
+      "node_uid": "nb1",
+      "ready": true,
+      "generation": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "skew",
+      "op": "skew-evaluate",
+      "id": "skew",
+      "service": "svc",
+      "max_skew": 1
+    }
+  }
+]
