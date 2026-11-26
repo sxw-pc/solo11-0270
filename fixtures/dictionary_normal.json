@@ -1,0 +1,63 @@
+[
+  {
+    "command": "dictionary",
+    "input": {
+      "event_id": "d1",
+      "op": "publish",
+      "id": "hot",
+      "hex": "303132333435363738396162636465666768696a6b6c6d6e6f707172737475767778797a21402325262a2829"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "event_id": "pack",
+      "op": "pack",
+      "id": "boot-north",
+      "hex": "303132333435363738396162636465666768696a6b6c6d6e6f707172737475767778797a21402325262a2829",
+      "dictionary": "hot"
+    }
+  },
+  {
+    "command": "dictionary",
+    "input": {
+      "event_id": "evict-no",
+      "op": "evict",
+      "id": "hot"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "event_id": "read1",
+      "op": "read",
+      "id": "boot-north"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "event_id": "repack",
+      "op": "repack",
+      "id": "boot-north",
+      "revision": 1,
+      "dictionary": null
+    }
+  },
+  {
+    "command": "dictionary",
+    "input": {
+      "event_id": "evict-yes",
+      "op": "evict",
+      "id": "hot"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "event_id": "read2",
+      "op": "read",
+      "id": "boot-north"
+    }
+  }
+]

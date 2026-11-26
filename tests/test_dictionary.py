@@ -1,0 +1,21 @@
+import json
+from contextlib import closing
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from spreadcourt.store import connect, replay, run
+
+
+class DictionaryTests(unittest.TestCase):
+    def test_dictionary_references_survive_real_repack_and_replay(self):
+        fixture = json.loads(Path('fixtures/dictionary_normal.json').read_text())
+        with TemporaryDirectory() as folder:
+            database = str(Path(folder) / 'cache.sqlite')
+            with closing(connect(database)) as db:
+                results = [run(db, event['command'], event['input']) for event in fixture]
+            self.assertEqual(results[2]['decision'], 'dictionary_in_use')
+            self.assertEqual(results[5]['decision'], 'dictionary_evicted')
+            self.assertEqual(results[3]['hex'], results[6]['hex'])
+            self.assertLess(results[3]['stored_bytes'], results[6]['stored_bytes'])
+            self.assertTrue(replay(database)['verified'])
