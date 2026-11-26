@@ -1,0 +1,302 @@
+[
+  {
+    "command": "filters",
+    "input": {
+      "event_id": "load-0",
+      "op": "load",
+      "id": "switch",
+      "revision": 0,
+      "fallback": "blocked",
+      "rules": [
+        {
+          "pattern": "**0",
+          "worker": "render"
+        },
+        {
+          "pattern": "110",
+          "worker": "service"
+        }
+      ]
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-0-0",
+      "op": "send",
+      "id": "receipt-0-0",
+      "table": "switch",
+      "label": "000"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-0-1",
+      "op": "send",
+      "id": "receipt-0-1",
+      "table": "switch",
+      "label": "001"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-0-2",
+      "op": "send",
+      "id": "receipt-0-2",
+      "table": "switch",
+      "label": "010"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-0-3",
+      "op": "send",
+      "id": "receipt-0-3",
+      "table": "switch",
+      "label": "011"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-0-4",
+      "op": "send",
+      "id": "receipt-0-4",
+      "table": "switch",
+      "label": "100"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-0-5",
+      "op": "send",
+      "id": "receipt-0-5",
+      "table": "switch",
+      "label": "101"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-0-6",
+      "op": "send",
+      "id": "receipt-0-6",
+      "table": "switch",
+      "label": "110"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-0-7",
+      "op": "send",
+      "id": "receipt-0-7",
+      "table": "switch",
+      "label": "111"
+    }
+  },
+  {
+    "command": "filters",
+    "input": {
+      "event_id": "load-1",
+      "op": "load",
+      "id": "switch",
+      "revision": 1,
+      "fallback": "blocked",
+      "rules": [
+        {
+          "pattern": "110",
+          "worker": "service"
+        },
+        {
+          "pattern": "**0",
+          "worker": "render"
+        }
+      ]
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-1-0",
+      "op": "send",
+      "id": "receipt-1-0",
+      "table": "switch",
+      "label": "000"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-1-1",
+      "op": "send",
+      "id": "receipt-1-1",
+      "table": "switch",
+      "label": "001"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-1-2",
+      "op": "send",
+      "id": "receipt-1-2",
+      "table": "switch",
+      "label": "010"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-1-3",
+      "op": "send",
+      "id": "receipt-1-3",
+      "table": "switch",
+      "label": "011"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-1-4",
+      "op": "send",
+      "id": "receipt-1-4",
+      "table": "switch",
+      "label": "100"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-1-5",
+      "op": "send",
+      "id": "receipt-1-5",
+      "table": "switch",
+      "label": "101"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-1-6",
+      "op": "send",
+      "id": "receipt-1-6",
+      "table": "switch",
+      "label": "110"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-1-7",
+      "op": "send",
+      "id": "receipt-1-7",
+      "table": "switch",
+      "label": "111"
+    }
+  },
+  {
+    "command": "filters",
+    "input": {
+      "event_id": "load-2",
+      "op": "load",
+      "id": "switch",
+      "revision": 2,
+      "fallback": "service",
+      "rules": [
+        {
+          "pattern": "110",
+          "worker": "service"
+        },
+        {
+          "pattern": "**0",
+          "worker": "render"
+        }
+      ]
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-2-0",
+      "op": "send",
+      "id": "receipt-2-0",
+      "table": "switch",
+      "label": "000"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-2-1",
+      "op": "send",
+      "id": "receipt-2-1",
+      "table": "switch",
+      "label": "001"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-2-2",
+      "op": "send",
+      "id": "receipt-2-2",
+      "table": "switch",
+      "label": "010"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-2-3",
+      "op": "send",
+      "id": "receipt-2-3",
+      "table": "switch",
+      "label": "011"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-2-4",
+      "op": "send",
+      "id": "receipt-2-4",
+      "table": "switch",
+      "label": "100"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-2-5",
+      "op": "send",
+      "id": "receipt-2-5",
+      "table": "switch",
+      "label": "101"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-2-6",
+      "op": "send",
+      "id": "receipt-2-6",
+      "table": "switch",
+      "label": "110"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "send-2-7",
+      "op": "send",
+      "id": "receipt-2-7",
+      "table": "switch",
+      "label": "111"
+    }
+  }
+]
