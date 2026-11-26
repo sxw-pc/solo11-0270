@@ -12,7 +12,7 @@ def handle(db,x):
     if x['op']=='availability-hold':
         c=one(db,'SELECT * FROM service_contracts WHERE service=?',(x['service'],))
         r=one(db,'SELECT * FROM replicas WHERE id=?',(x['source'],))
-        ready=one(db,"SELECT COUNT(*) n FROM replicas r JOIN domains d ON d.node=r.node WHERE r.service=? AND r.ready=1 AND r.status='active' AND d.status='active'",(x['service'],))['n']
+        ready=one(db,"SELECT COUNT(*) n FROM replicas r JOIN domains d ON d.node=r.node AND d.uid=r.node_uid WHERE r.service=? AND r.ready=1 AND r.status='active' AND d.status='active'",(x['service'],))['n']
         held=one(db,"SELECT COUNT(*) n FROM disruption_holds WHERE service=? AND status='active'",(x['service'],))['n']
         if not c or not r or r['service']!=x['service'] or not r['ready'] or ready-held<=c['min_available'] or held>=c['max_parallel']:
             return {'decision':'availability_denied','ready':ready,'held':held}

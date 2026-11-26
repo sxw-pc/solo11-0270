@@ -50,5 +50,18 @@ class BusinessTests(unittest.TestCase):
     def test_domain_failure_reopens_distribution_evidence(self):
         self.feed('path.json')
         self.assertEqual(one(self.db,"SELECT status FROM topology_snapshots WHERE id='skew'")['status'],'review')
+    def test_capacity_generation_change_blocks_planned_ack(self):
+        events=json.loads((ROOT/'fixtures'/'path.json').read_text(encoding='utf-8'))
+        for event in events[:13]:run(self.db,event['command'],event['input'])
+        self.assertEqual(run(self.db,'rebalance',{'event_id':'cap-shrink','op':'target-capacity','node':'b1','slots':1,'used':1,'generation':2})['decision'],'capacity_recorded')
+        self.assertEqual(run(self.db,'rebalance',{'event_id':'ready-late','op':'move-ack','id':'ready-late','plan':'plan','replica':'r5','uid':'u5','ready':True})['decision'],'ack_capacity_or_budget_stale')
+        self.assertEqual(one(self.db,"SELECT status FROM replicas WHERE id='r1'")['status'],'active')
+    def test_released_hold_and_rebuilt_node_cannot_commit_old_move(self):
+        events=json.loads((ROOT/'fixtures'/'path.json').read_text(encoding='utf-8'))
+        for event in events[:13]:run(self.db,event['command'],event['input'])
+        self.assertEqual(run(self.db,'budget',{'event_id':'release','op':'budget-release','hold':'hold'})['decision'],'budget_released')
+        self.assertEqual(run(self.db,'rebalance',{'event_id':'ready-unfunded','op':'move-ack','id':'ready-unfunded','plan':'plan','replica':'r5','uid':'u5','ready':True})['decision'],'ack_capacity_or_budget_stale')
+        self.assertEqual(run(self.db,'topology',{'event_id':'rebuild','op':'domain-register','node':'a1','uid':'na1-new','zone':'a','generation':2})['decision'],'domain_recorded')
+        self.assertEqual(one(self.db,"SELECT status FROM replicas WHERE id='r1'")['status'],'stale')
 
 print('module_file',spreadcourt.__file__)
