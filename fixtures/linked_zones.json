@@ -1,0 +1,274 @@
+[
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "na1",
+      "op": "domain-register",
+      "node": "a1",
+      "uid": "na1",
+      "zone": "a",
+      "generation": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "na2",
+      "op": "domain-register",
+      "node": "a2",
+      "uid": "na2",
+      "zone": "a",
+      "generation": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "na3",
+      "op": "domain-register",
+      "node": "a3",
+      "uid": "na3",
+      "zone": "a",
+      "generation": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "nb1",
+      "op": "domain-register",
+      "node": "b1",
+      "uid": "nb1",
+      "zone": "b",
+      "generation": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "r1",
+      "op": "replica-observe",
+      "id": "r1",
+      "service": "svc",
+      "uid": "u1",
+      "node": "a1",
+      "node_uid": "na1",
+      "ready": true,
+      "generation": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "r2",
+      "op": "replica-observe",
+      "id": "r2",
+      "service": "svc",
+      "uid": "u2",
+      "node": "a2",
+      "node_uid": "na2",
+      "ready": true,
+      "generation": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "r3",
+      "op": "replica-observe",
+      "id": "r3",
+      "service": "svc",
+      "uid": "u3",
+      "node": "a3",
+      "node_uid": "na3",
+      "ready": true,
+      "generation": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "r4",
+      "op": "replica-observe",
+      "id": "r4",
+      "service": "svc",
+      "uid": "u4",
+      "node": "b1",
+      "node_uid": "nb1",
+      "ready": true,
+      "generation": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "skew",
+      "op": "skew-evaluate",
+      "id": "skew",
+      "service": "svc",
+      "max_skew": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "link-uplink-x",
+      "op": "link-register",
+      "id": "uplink-x",
+      "service": "svc",
+      "nodes": ["a2", "a3"],
+      "zones": ["a", "b"],
+      "generation": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "attest-a",
+      "op": "attest-register",
+      "id": "attest-a",
+      "group": "uplink-x",
+      "zone": "a",
+      "group_generation": 1,
+      "members": [
+        {"node": "a2", "uid": "na2"},
+        {"node": "a3", "uid": "na3"}
+      ]
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "skew-linked",
+      "op": "skew-evaluate",
+      "id": "skew-linked",
+      "service": "svc",
+      "max_skew": 1
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "event_id": "contract",
+      "op": "contract",
+      "service": "svc",
+      "min_available": 2,
+      "max_parallel": 1
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "event_id": "hold",
+      "op": "availability-hold",
+      "id": "hold",
+      "case": "case",
+      "service": "svc",
+      "source": "r1"
+    }
+  },
+  {
+    "command": "rebalance",
+    "input": {
+      "event_id": "capacity-b1",
+      "op": "target-capacity",
+      "node": "b1",
+      "slots": 3,
+      "used": 1,
+      "generation": 1
+    }
+  },
+  {
+    "command": "rebalance",
+    "input": {
+      "event_id": "plan-conservative",
+      "op": "move-plan",
+      "id": "plan-conservative",
+      "claim": "claim-conservative",
+      "service": "svc",
+      "source": "r1",
+      "target_node": "b1",
+      "hold": "hold",
+      "delegation": "conservative"
+    }
+  },
+  {
+    "command": "rebalance",
+    "input": {
+      "event_id": "plan-witness",
+      "op": "move-plan",
+      "id": "plan-witness",
+      "claim": "claim-witness",
+      "service": "svc",
+      "source": "r1",
+      "target_node": "b1",
+      "hold": "hold",
+      "delegation": "witness",
+      "attestation": "attest-a"
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "link-uplink-x-gen2",
+      "op": "link-register",
+      "id": "uplink-x",
+      "service": "svc",
+      "nodes": ["a2", "a3"],
+      "zones": ["a", "b"],
+      "generation": 2
+    }
+  },
+  {
+    "command": "rebalance",
+    "input": {
+      "event_id": "plan-stale-witness",
+      "op": "move-plan",
+      "id": "plan-stale",
+      "claim": "claim-stale",
+      "service": "svc",
+      "source": "r1",
+      "target_node": "b1",
+      "hold": "hold",
+      "delegation": "witness",
+      "attestation": "attest-a"
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "nc1",
+      "op": "domain-register",
+      "node": "c1",
+      "uid": "nc1",
+      "zone": "c",
+      "generation": 1
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "event_id": "link-uplink-y",
+      "op": "link-register",
+      "id": "uplink-y",
+      "service": "svc",
+      "nodes": ["a2"],
+      "zones": ["c"],
+      "generation": 1
+    }
+  },
+  {
+    "command": "rebalance",
+    "input": {
+      "event_id": "plan-conflict",
+      "op": "move-plan",
+      "id": "plan-conflict",
+      "claim": "claim-conflict",
+      "service": "svc",
+      "source": "r1",
+      "target_node": "b1",
+      "hold": "hold",
+      "delegation": "conservative"
+    }
+  }
+]
