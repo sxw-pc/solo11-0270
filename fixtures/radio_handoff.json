@@ -1,0 +1,348 @@
+[
+  {
+    "command": "callsigns",
+    "input": {
+      "event_id": "fixed-load",
+      "op": "load",
+      "id": "fixed",
+      "if_generation": 0,
+      "signs": [
+        {"crew": "A", "station": "east", "code": "000"},
+        {"crew": "B", "station": "west", "code": "011"},
+        {"crew": "C", "station": "west", "code": "101"}
+      ]
+    }
+  },
+  {
+    "command": "radio_handoff",
+    "input": {
+      "event_id": "fixed-open",
+      "op": "open",
+      "id": "wo-fixed",
+      "board": "fixed",
+      "kind": "fixed",
+      "sites": ["east", "west"],
+      "plan": [
+        {"action": "issue", "crew": "D", "station": "east", "code": "111"}
+      ]
+    }
+  },
+  {
+    "command": "radio_handoff",
+    "input": {
+      "event_id": "fixed-issue-d",
+      "op": "issue",
+      "id": "fixed-issue-d",
+      "wo": "wo-fixed",
+      "crew": "D",
+      "station": "east",
+      "code": "111"
+    }
+  },
+  {
+    "command": "radio",
+    "input": {
+      "event_id": "fixed-east-loss",
+      "op": "hear",
+      "id": "fixed-east-loss",
+      "board": "fixed",
+      "heard": "?11",
+      "station": "east"
+    }
+  },
+  {
+    "command": "radio",
+    "input": {
+      "event_id": "fixed-west-loss",
+      "op": "hear",
+      "id": "fixed-west-loss",
+      "board": "fixed",
+      "heard": "?11",
+      "station": "west"
+    }
+  },
+  {
+    "command": "radio",
+    "input": {
+      "event_id": "fixed-west-c",
+      "op": "hear",
+      "id": "fixed-west-c",
+      "board": "fixed",
+      "heard": "1?1",
+      "station": "west"
+    }
+  },
+  {
+    "command": "radio",
+    "input": {
+      "event_id": "fixed-bare",
+      "op": "hear",
+      "id": "fixed-bare",
+      "board": "fixed",
+      "heard": "?11"
+    }
+  },
+  {
+    "command": "radio",
+    "input": {
+      "event_id": "fixed-unknown-site",
+      "op": "hear",
+      "id": "fixed-unknown-site",
+      "board": "fixed",
+      "heard": "?11",
+      "station": "roof"
+    }
+  },
+  {
+    "command": "radio",
+    "input": {
+      "event_id": "fixed-body-claim",
+      "op": "hear",
+      "id": "fixed-body-claim",
+      "board": "fixed",
+      "heard": "?11",
+      "station": "east",
+      "body": "caller writes down west rooftop by hand"
+    }
+  },
+  {
+    "command": "callsigns",
+    "input": {
+      "event_id": "roving-load",
+      "op": "load",
+      "id": "roving",
+      "if_generation": 0,
+      "signs": [
+        {"crew": "A", "station": "east", "code": "000"},
+        {"crew": "B", "station": "west", "code": "011"},
+        {"crew": "C", "station": "west", "code": "101"}
+      ]
+    }
+  },
+  {
+    "command": "radio_handoff",
+    "input": {
+      "event_id": "roving-open-212",
+      "op": "open",
+      "id": "wo-roving-212",
+      "board": "roving",
+      "kind": "roving",
+      "plan": [
+        {"action": "issue", "crew": "B", "station": "west", "code": "212"},
+        {"action": "issue", "crew": "C", "station": "west", "code": "202"},
+        {"action": "retire", "crew": "B", "code": "011"},
+        {"action": "retire", "crew": "C", "code": "101"},
+        {"action": "issue", "crew": "D", "station": "east", "code": "111"}
+      ]
+    }
+  },
+  {
+    "command": "radio",
+    "input": {
+      "event_id": "roving-scene-kept",
+      "op": "hear",
+      "id": "roving-scene-kept",
+      "board": "roving",
+      "heard": "?11"
+    }
+  },
+  {
+    "command": "radio_handoff",
+    "input": {
+      "event_id": "roving-open",
+      "op": "open",
+      "id": "wo-roving",
+      "board": "roving",
+      "kind": "roving",
+      "plan": [
+        {"action": "issue", "crew": "B", "station": "west", "code": "022"},
+        {"action": "issue", "crew": "C", "station": "west", "code": "202"},
+        {"action": "retire", "crew": "B", "code": "011"},
+        {"action": "retire", "crew": "C", "code": "101"},
+        {"action": "issue", "crew": "D", "station": "east", "code": "111"}
+      ]
+    }
+  },
+  {
+    "command": "callsigns",
+    "input": {
+      "event_id": "roving-load-busy",
+      "op": "load",
+      "id": "roving",
+      "if_generation": 1,
+      "signs": [
+        {"crew": "A", "station": "east", "code": "000"},
+        {"crew": "B", "station": "west", "code": "011"},
+        {"crew": "C", "station": "west", "code": "101"}
+      ]
+    }
+  },
+  {
+    "command": "radio_handoff",
+    "input": {
+      "event_id": "fixed-open-again",
+      "op": "open",
+      "id": "wo-fixed-2",
+      "board": "fixed",
+      "kind": "fixed",
+      "sites": ["east", "west"],
+      "plan": [
+        {"action": "issue", "crew": "D", "station": "east", "code": "111"}
+      ]
+    }
+  },
+  {
+    "command": "radio_handoff",
+    "input": {
+      "event_id": "roving-issue-b",
+      "op": "issue",
+      "id": "roving-issue-b",
+      "wo": "wo-roving",
+      "crew": "B",
+      "station": "west",
+      "code": "022"
+    }
+  },
+  {
+    "command": "radio",
+    "input": {
+      "event_id": "roving-mid-bare",
+      "op": "hear",
+      "id": "roving-mid-bare",
+      "board": "roving",
+      "heard": "?11"
+    }
+  },
+  {
+    "command": "radio",
+    "input": {
+      "event_id": "roving-mid-new-b",
+      "op": "hear",
+      "id": "roving-mid-new-b",
+      "board": "roving",
+      "heard": "?22"
+    }
+  },
+  {
+    "command": "radio_handoff",
+    "input": {
+      "event_id": "roving-retire-b-early",
+      "op": "retire",
+      "id": "roving-retire-b-early",
+      "wo": "wo-roving",
+      "crew": "B",
+      "code": "011",
+      "drained": true
+    }
+  },
+  {
+    "command": "radio",
+    "input": {
+      "event_id": "roving-early-kept",
+      "op": "hear",
+      "id": "roving-early-kept",
+      "board": "roving",
+      "heard": "?11"
+    }
+  },
+  {
+    "command": "radio_handoff",
+    "input": {
+      "event_id": "roving-issue-c",
+      "op": "issue",
+      "id": "roving-issue-c",
+      "wo": "wo-roving",
+      "crew": "C",
+      "station": "west",
+      "code": "202"
+    }
+  },
+  {
+    "command": "radio_handoff",
+    "input": {
+      "event_id": "roving-retire-b",
+      "op": "retire",
+      "id": "roving-retire-b",
+      "wo": "wo-roving",
+      "crew": "B",
+      "code": "011",
+      "drained": true
+    }
+  },
+  {
+    "command": "radio_handoff",
+    "input": {
+      "event_id": "roving-retire-c",
+      "op": "retire",
+      "id": "roving-retire-c",
+      "wo": "wo-roving",
+      "crew": "C",
+      "code": "101",
+      "drained": true
+    }
+  },
+  {
+    "command": "radio",
+    "input": {
+      "event_id": "roving-d-dormant",
+      "op": "hear",
+      "id": "roving-d-dormant",
+      "board": "roving",
+      "heard": "?11"
+    }
+  },
+  {
+    "command": "radio_handoff",
+    "input": {
+      "event_id": "roving-issue-d",
+      "op": "issue",
+      "id": "roving-issue-d",
+      "wo": "wo-roving",
+      "crew": "D",
+      "station": "east",
+      "code": "111"
+    }
+  },
+  {
+    "command": "radio",
+    "input": {
+      "event_id": "roving-final-d",
+      "op": "hear",
+      "id": "roving-final-d",
+      "board": "roving",
+      "heard": "?11"
+    }
+  },
+  {
+    "command": "radio",
+    "input": {
+      "event_id": "roving-final-b",
+      "op": "hear",
+      "id": "roving-final-b",
+      "board": "roving",
+      "heard": "?22"
+    }
+  },
+  {
+    "command": "radio",
+    "input": {
+      "event_id": "roving-final-c",
+      "op": "hear",
+      "id": "roving-final-c",
+      "board": "roving",
+      "heard": "2?2"
+    }
+  },
+  {
+    "command": "radio_handoff",
+    "input": {
+      "event_id": "roving-issue-b",
+      "op": "issue",
+      "id": "roving-issue-b",
+      "wo": "wo-roving",
+      "crew": "B",
+      "station": "west",
+      "code": "022"
+    }
+  }
+]

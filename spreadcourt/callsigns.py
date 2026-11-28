@@ -15,6 +15,8 @@ def handle(db, request):
     generation = board['generation'] if board else 0
     if request['if_generation'] != generation:
         return {'decision': 'board_stale', 'generation': generation}
+    if one(db, "SELECT id FROM radio_workorders WHERE board=? AND status='open'", (request['id'],)):
+        return {'decision': 'board_busy', 'generation': generation}
     signs = request['signs']
     seen = set()
     for sign in signs:
@@ -26,4 +28,9 @@ def handle(db, request):
     db.execute('INSERT INTO radio_boards VALUES (?,?,?) '
                'ON CONFLICT(id) DO UPDATE SET generation=excluded.generation, signs=excluded.signs',
                (request['id'], generation + 1, json.dumps(signs, sort_keys=True)))
+    db.execute('DELETE FROM radio_signs WHERE board=?', (request['id'],))
+    for i, sign in enumerate(signs):
+        db.execute('INSERT INTO radio_signs VALUES (?,?,?,?,?,?)',
+                   ('%s:g%s:%s' % (request['id'], generation + 1, i), request['id'],
+                    sign['crew'], sign['station'], sign['code'], 'active'))
     return {'decision': 'board_loaded', 'generation': generation + 1}
