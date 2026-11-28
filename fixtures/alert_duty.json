@@ -315,5 +315,192 @@
       "event_id": "read-stale",
       "window": "split"
     }
+  },
+  {
+    "command": "alert-dispatch",
+    "input": {
+      "op": "ticket-open",
+      "event_id": "split-stale-drill",
+      "window": "split",
+      "contract": "drill"
+    }
+  },
+  {
+    "command": "topology",
+    "input": {
+      "op": "replica-observe",
+      "event_id": "observe-c-3",
+      "id": "c",
+      "uid": "c-uid",
+      "service": "catalog",
+      "node": "n2",
+      "node_uid": "n2-uid",
+      "ready": true,
+      "generation": 3
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "availability-hold",
+      "event_id": "hold-a-2",
+      "id": "h-a2",
+      "case": "case-a2",
+      "service": "catalog",
+      "source": "a"
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "budget-release",
+      "event_id": "release-c-old",
+      "hold": "h-c"
+    }
+  },
+  {
+    "command": "budget",
+    "input": {
+      "op": "availability-hold",
+      "event_id": "hold-c-2",
+      "id": "h-c2",
+      "case": "case-c2",
+      "service": "catalog",
+      "source": "c"
+    }
+  },
+  {
+    "command": "duty",
+    "input": {
+      "op": "team-enroll",
+      "event_id": "enroll-U-2",
+      "team": "U",
+      "service": "catalog",
+      "revision": 2,
+      "seats": 1,
+      "holds": [
+        "h-a2",
+        "h-b"
+      ]
+    }
+  },
+  {
+    "command": "duty",
+    "input": {
+      "op": "team-enroll",
+      "event_id": "enroll-V-2",
+      "team": "V",
+      "service": "catalog",
+      "revision": 2,
+      "seats": 1,
+      "holds": [
+        "h-b",
+        "h-c2"
+      ]
+    }
+  },
+  {
+    "command": "signals",
+    "input": {
+      "op": "window-open",
+      "event_id": "open-drill-win",
+      "id": "drillwin",
+      "service": "catalog",
+      "members": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  },
+  {
+    "command": "signals",
+    "input": {
+      "op": "probe-report",
+      "event_id": "probe-u",
+      "window": "drillwin",
+      "probe": "u",
+      "members": [
+        "a",
+        "b"
+      ],
+      "failed": 1
+    }
+  },
+  {
+    "command": "signals",
+    "input": {
+      "op": "probe-report",
+      "event_id": "probe-v",
+      "window": "drillwin",
+      "probe": "v",
+      "members": [
+        "b",
+        "c"
+      ],
+      "failed": 1
+    }
+  },
+  {
+    "command": "alert-dispatch",
+    "input": {
+      "op": "ticket-open",
+      "event_id": "drill-win-open",
+      "window": "drillwin",
+      "contract": "drill"
+    }
+  },
+  {
+    "command": "alert-dispatch",
+    "input": {
+      "op": "ticket-open",
+      "event_id": "drill-win-retry",
+      "window": "drillwin",
+      "contract": "drill"
+    }
+  },
+  {
+    "command": "alert-dispatch",
+    "input": {
+      "op": "ticket-confirm",
+      "event_id": "confirm-a",
+      "window": "drillwin",
+      "replica": "a"
+    }
+  },
+  {
+    "command": "alert-dispatch",
+    "input": {
+      "op": "ticket-confirm",
+      "event_id": "confirm-c",
+      "window": "drillwin",
+      "replica": "c"
+    }
+  },
+  {
+    "command": "alert-dispatch",
+    "input": {
+      "op": "ticket-confirm",
+      "event_id": "confirm-spare",
+      "window": "drillwin",
+      "replica": "spare"
+    }
+  },
+  {
+    "command": "alert-dispatch",
+    "input": {
+      "op": "ticket-confirm",
+      "event_id": "confirm-a-again",
+      "window": "drillwin",
+      "replica": "a"
+    }
+  },
+  {
+    "command": "alert-dispatch",
+    "input": {
+      "op": "ticket-read",
+      "event_id": "read-drill-win",
+      "window": "drillwin"
+    }
   }
 ]

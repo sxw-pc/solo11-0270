@@ -19,3 +19,20 @@
 python -B -m spreadcourt signals --db exercise.sqlite --fixture fixtures/alert_duty.json
 python -B -m spreadcourt replay --db exercise.sqlite
 ```
+
+## 故障单派单（固定首责 / 演练逐次确证）
+
+`alert-dispatch ticket-open` 在同一事务内经 `signals.evidence` 重读窗口读数、经 `duty.available` 重读席位，枚举同时满足每条 probe 计数的全部故障集合后派单：无解、无读数、`window_unknown`/`window_stale` 由生产急响应班接单并写明证据问题；唯一解为空集则关单。
+
+- `contract=fixed`（驻点固定首责）：把每个可能受影响的实名副本（所有解的并集）按人一次性预留席位，容量二分匹配放不下即转生产，已派责任不因后续健康证实而改派。
+- `contract=drill`（演练台逐次核实）：只有当每种合法的下一条确证都存在「可立即执行且余下所有合法序列仍能接完」的分派时才接整单。`ticket-confirm` 逐条写入派发记录，先查实时维护资格；证据或资格变化使后续承诺不可兑现时，剩余责任转生产（`ticket_transferred`），已派记录继续有效；与初报不相容的确证拒收。
+- 同一采样窗最多一张单，重投返回原派单（`ticket_returned`）；`ticket-read` 可从 CLI 重读实际去向、依据（读数/解/席位快照）与逐笔分派。
+
+```text
+python -B -m spreadcourt alert-dispatch --db exercise.sqlite --fixture fixtures/alert_duty.json
+python -B -m spreadcourt alert-dispatch --db exercise.sqlite --input '{"event_id":"look","op":"ticket-read","window":"drillwin"}'
+python -B -m spreadcourt replay --db exercise.sqlite
+python -B -m unittest discover -s tests -v
+```
+
+输入仅支持至多 8 个窗口成员、4 支队伍的本地合成窗口。

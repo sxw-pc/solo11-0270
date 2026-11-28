@@ -1,4 +1,4 @@
-from . import budget, duty, rebalance, signals, topology
+from . import alert_dispatch, budget, duty, rebalance, signals, topology
 
 MODULES = {
     'topology': topology,
@@ -6,4 +6,5 @@ MODULES = {
     'rebalance': rebalance,
     'signals': signals,
     'duty': duty,
+    'alert-dispatch': alert_dispatch,
 }
