@@ -1,0 +1,283 @@
+[
+  {
+    "command": "dictionary",
+    "input": {
+      "op": "publish",
+      "id": "A",
+      "hex": "b29d861221ca7c2e79fefb6889915d535b5581fd7dff433197b81d3b6351047d657b49594184950234c415d28761a6672bd45be61c44d4dda175df83e7e6775208a737f6266ece65c9e6e3d684799dd4ffee8486e2b12f7918ede0226f8d23fe",
+      "event_id": "retire-dict-A"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "op": "pack",
+      "id": "P",
+      "hex": "b29d861221ca7c2e79fefb6889915d535b5581fd7dff433197b81d3b6351047d657b49594184950234c415d28761a667",
+      "dictionary": "A",
+      "event_id": "retire-pack-P"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "op": "pack",
+      "id": "Q",
+      "hex": "2bd45be61c44d4dda175df83e7e6775208a737f6266ece65c9e6e3d684799dd4ffee8486e2b12f7918ede0226f8d23fe",
+      "dictionary": "A",
+      "event_id": "retire-pack-Q"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "op": "pack",
+      "id": "H",
+      "hex": "ba975b6d918e1285fa1eb084294968545e57880046ce099ced378306935084ab386664f9cad73eb0a8a13e24c78f4c7a",
+      "dictionary": "A",
+      "event_id": "retire-pack-H"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "op": "plan",
+      "id": "plan-north",
+      "limit": 261,
+      "contract": {
+        "block": "P",
+        "budget": 8
+      },
+      "candidates": [
+        {
+          "id": "B",
+          "hex": "b29d861221ca7c2e79fefb6889915d535b5581fd7dff433197b81d3b6351047d657b49594184950234c415d28761a667ba975b6d918e1285fa1eb084294968545e57880046ce099ced378306935084ab386664f9cad73eb0a8a13e24c78f4c7a"
+        }
+      ],
+      "event_id": "plan-north"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "op": "plan",
+      "id": "plan-south",
+      "limit": 261,
+      "contract": {
+        "block": "Q",
+        "budget": 8
+      },
+      "candidates": [
+        {
+          "id": "C",
+          "hex": "2bd45be61c44d4dda175df83e7e6775208a737f6266ece65c9e6e3d684799dd4ffee8486e2b12f7918ede0226f8d23feba975b6d918e1285fa1eb084294968545e57880046ce099ced378306935084ab386664f9cad73eb0a8a13e24c78f4c7a"
+        }
+      ],
+      "event_id": "plan-south"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "op": "plan",
+      "id": "plan-nonext-step",
+      "limit": 254,
+      "candidates": [
+        {
+          "id": "B",
+          "hex": "b29d861221ca7c2e79fefb6889915d535b5581fd7dff433197b81d3b6351047d657b49594184950234c415d28761a667ba975b6d918e1285fa1eb084294968545e57880046ce099ced378306935084ab386664f9cad73eb0a8a13e24c78f4c7a"
+        }
+      ],
+      "event_id": "plan-nonext-step"
+    }
+  },
+  {
+    "command": "dictionary",
+    "input": {
+      "op": "publish",
+      "id": "B",
+      "hex": "b29d861221ca7c2e79fefb6889915d535b5581fd7dff433197b81d3b6351047d657b49594184950234c415d28761a667ba975b6d918e1285fa1eb084294968545e57880046ce099ced378306935084ab386664f9cad73eb0a8a13e24c78f4c7a",
+      "event_id": "retire-dict-B"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "op": "repack",
+      "id": "P",
+      "revision": 1,
+      "dictionary": "B",
+      "limit": 261,
+      "event_id": "baseline-B-first-P"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "op": "repack",
+      "id": "Q",
+      "revision": 1,
+      "dictionary": "B",
+      "limit": 261,
+      "event_id": "baseline-B-next-Q"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "op": "stage",
+      "id": "H",
+      "revision": 1,
+      "dictionary": "B",
+      "limit": 261,
+      "event_id": "stage-H-once"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "op": "read",
+      "id": "H",
+      "event_id": "read-H-staged"
+    }
+  },
+  {
+    "command": "dictionary",
+    "input": {
+      "op": "evict",
+      "id": "B",
+      "event_id": "evict-B-staged"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "op": "abort",
+      "id": "H",
+      "event_id": "abort-H"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "op": "stage",
+      "id": "H",
+      "revision": 1,
+      "dictionary": "B",
+      "limit": 261,
+      "event_id": "stage-H-restart"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "op": "commit",
+      "id": "H",
+      "revision": 1,
+      "limit": 261,
+      "event_id": "commit-H"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "op": "repack",
+      "id": "P",
+      "revision": 2,
+      "dictionary": "B",
+      "limit": 261,
+      "event_id": "repack-P-repeat"
+    }
+  },
+  {
+    "command": "dictionary",
+    "input": {
+      "op": "evict",
+      "id": "A",
+      "event_id": "evict-A-while-Q-lives"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "op": "stage",
+      "id": "Q",
+      "revision": 1,
+      "dictionary": "B",
+      "limit": 261,
+      "event_id": "stage-Q"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "op": "commit",
+      "id": "Q",
+      "revision": 1,
+      "limit": 261,
+      "event_id": "commit-Q"
+    }
+  },
+  {
+    "command": "dictionary",
+    "input": {
+      "op": "evict",
+      "id": "A",
+      "event_id": "evict-A"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "op": "deliver",
+      "id": "P",
+      "budget": 8,
+      "receipt": "north-P",
+      "event_id": "deliver-P"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "op": "deliver",
+      "id": "Q",
+      "budget": 8,
+      "receipt": "north-Q",
+      "event_id": "deliver-Q"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "op": "deliver",
+      "id": "H",
+      "budget": 8,
+      "receipt": "north-H",
+      "event_id": "deliver-H"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "op": "read",
+      "id": "P",
+      "event_id": "read-P"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "op": "read",
+      "id": "Q",
+      "event_id": "read-Q"
+    }
+  },
+  {
+    "command": "blocks",
+    "input": {
+      "op": "read",
+      "id": "H",
+      "event_id": "read-H"
+    }
+  }
+]
