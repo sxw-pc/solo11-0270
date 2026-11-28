@@ -1,0 +1,335 @@
+[
+  {
+    "command": "compile_table",
+    "input": {
+      "event_id": "iso-preview",
+      "op": "compile",
+      "id": "iso",
+      "table": "switch",
+      "manifest": {
+        "device": "rack-switch-7",
+        "slots": 2,
+        "registered": {
+          "render": [
+            "000",
+            "010",
+            "100"
+          ],
+          "service": [
+            "110"
+          ]
+        },
+        "window": "isolation"
+      }
+    }
+  },
+  {
+    "command": "compile_table",
+    "input": {
+      "event_id": "iso-confirm",
+      "op": "confirm",
+      "id": "iso"
+    }
+  },
+  {
+    "command": "compile_table",
+    "input": {
+      "event_id": "iso-confirm-again",
+      "op": "confirm",
+      "id": "iso"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "iso-send-000",
+      "op": "send",
+      "id": "iso-receipt-000",
+      "table": "switch",
+      "label": "000"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "iso-send-001",
+      "op": "send",
+      "id": "iso-receipt-001",
+      "table": "switch",
+      "label": "001"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "iso-send-010",
+      "op": "send",
+      "id": "iso-receipt-010",
+      "table": "switch",
+      "label": "010"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "iso-send-011",
+      "op": "send",
+      "id": "iso-receipt-011",
+      "table": "switch",
+      "label": "011"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "iso-send-100",
+      "op": "send",
+      "id": "iso-receipt-100",
+      "table": "switch",
+      "label": "100"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "iso-send-101",
+      "op": "send",
+      "id": "iso-receipt-101",
+      "table": "switch",
+      "label": "101"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "iso-send-110",
+      "op": "send",
+      "id": "iso-receipt-110",
+      "table": "switch",
+      "label": "110"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "iso-send-111",
+      "op": "send",
+      "id": "iso-receipt-111",
+      "table": "switch",
+      "label": "111"
+    }
+  },
+  {
+    "command": "compile_table",
+    "input": {
+      "event_id": "maint-preview",
+      "op": "compile",
+      "id": "maint",
+      "table": "switch",
+      "manifest": {
+        "device": "rack-switch-7",
+        "slots": 2,
+        "registered": {
+          "render": [
+            "000",
+            "010",
+            "100"
+          ],
+          "service": [
+            "110"
+          ]
+        },
+        "window": "maintenance"
+      }
+    }
+  },
+  {
+    "command": "compile_table",
+    "input": {
+      "event_id": "maint-confirm",
+      "op": "confirm",
+      "id": "maint"
+    }
+  },
+  {
+    "command": "compile_table",
+    "input": {
+      "event_id": "maint-confirm-again",
+      "op": "confirm",
+      "id": "maint"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "maint-send-000",
+      "op": "send",
+      "id": "maint-receipt-000",
+      "table": "switch",
+      "label": "000"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "maint-send-001",
+      "op": "send",
+      "id": "maint-receipt-001",
+      "table": "switch",
+      "label": "001"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "maint-send-010",
+      "op": "send",
+      "id": "maint-receipt-010",
+      "table": "switch",
+      "label": "010"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "maint-send-011",
+      "op": "send",
+      "id": "maint-receipt-011",
+      "table": "switch",
+      "label": "011"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "maint-send-100",
+      "op": "send",
+      "id": "maint-receipt-100",
+      "table": "switch",
+      "label": "100"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "maint-send-101",
+      "op": "send",
+      "id": "maint-receipt-101",
+      "table": "switch",
+      "label": "101"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "maint-send-110",
+      "op": "send",
+      "id": "maint-receipt-110",
+      "table": "switch",
+      "label": "110"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "maint-send-111",
+      "op": "send",
+      "id": "maint-receipt-111",
+      "table": "switch",
+      "label": "111"
+    }
+  },
+  {
+    "command": "compile_table",
+    "input": {
+      "event_id": "impossible-preview",
+      "op": "compile",
+      "id": "impossible",
+      "table": "switch",
+      "manifest": {
+        "device": "rack-switch-7",
+        "slots": 2,
+        "registered": {
+          "render": [
+            "000",
+            "011",
+            "101"
+          ],
+          "service": [
+            "110"
+          ]
+        },
+        "window": "isolation"
+      }
+    }
+  },
+  {
+    "command": "compile_table",
+    "input": {
+      "event_id": "impossible-confirm",
+      "op": "confirm",
+      "id": "impossible"
+    }
+  },
+  {
+    "command": "compile_table",
+    "input": {
+      "event_id": "resnap-preview",
+      "op": "compile",
+      "id": "resnap",
+      "table": "switch",
+      "manifest": {
+        "device": "rack-switch-7",
+        "slots": 2,
+        "registered": {
+          "render": [
+            "000",
+            "010",
+            "100"
+          ],
+          "service": [
+            "110"
+          ]
+        },
+        "window": "maintenance"
+      }
+    }
+  },
+  {
+    "command": "filters",
+    "input": {
+      "event_id": "manual-load",
+      "op": "load",
+      "id": "switch",
+      "revision": 2,
+      "fallback": "blocked",
+      "rules": []
+    }
+  },
+  {
+    "command": "compile_table",
+    "input": {
+      "event_id": "resnap-confirm",
+      "op": "confirm",
+      "id": "resnap"
+    }
+  },
+  {
+    "command": "compile_table",
+    "input": {
+      "event_id": "resnap-confirm-again",
+      "op": "confirm",
+      "id": "resnap"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "event_id": "resnap-send-001",
+      "op": "send",
+      "id": "resnap-receipt-001",
+      "table": "switch",
+      "label": "001"
+    }
+  }
+]
