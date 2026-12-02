@@ -1,5 +1,5 @@
 from . import topology,budget,rebalance
 MODULES={'topology':topology,'budget':budget,'rebalance':rebalance}
 
-from . import frames, reader
-MODULES.update(frames=frames, reader=reader)
+from . import frames, reader, reader_handoff
+MODULES.update(frames=frames, reader=reader, handoff=reader_handoff)

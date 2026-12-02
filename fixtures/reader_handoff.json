@@ -1,0 +1,688 @@
+[
+  {
+    "db": "source",
+    "command": "reader",
+    "input": {
+      "event_id": "src-t1",
+      "op": "tape",
+      "id": "t1",
+      "frames": [
+        "P",
+        "Q",
+        "R",
+        "S"
+      ]
+    }
+  },
+  {
+    "db": "source",
+    "command": "reader",
+    "input": {
+      "event_id": "src-A",
+      "op": "open",
+      "id": "A",
+      "tape": "t1"
+    }
+  },
+  {
+    "db": "source",
+    "command": "reader",
+    "input": {
+      "event_id": "src-B",
+      "op": "alias",
+      "id": "B",
+      "source": "A"
+    }
+  },
+  {
+    "db": "source",
+    "command": "frames",
+    "input": {
+      "event_id": "boundary-A",
+      "op": "play",
+      "id": "boundary-A",
+      "handle": "A"
+    }
+  },
+  {
+    "db": "source",
+    "command": "reader",
+    "input": {
+      "event_id": "src-A2",
+      "op": "open",
+      "id": "A2",
+      "tape": "t1"
+    }
+  },
+  {
+    "db": "source",
+    "command": "reader",
+    "input": {
+      "event_id": "src-B2",
+      "op": "alias",
+      "id": "B2",
+      "source": "A2"
+    }
+  },
+  {
+    "db": "source",
+    "command": "frames",
+    "input": {
+      "event_id": "boundary-A2",
+      "op": "play",
+      "id": "boundary-A2",
+      "handle": "A2"
+    }
+  },
+  {
+    "db": "source",
+    "command": "reader",
+    "input": {
+      "event_id": "src-t2",
+      "op": "tape",
+      "id": "t2",
+      "frames": [
+        "U",
+        "V",
+        "W",
+        "Z"
+      ]
+    }
+  },
+  {
+    "db": "source",
+    "command": "reader",
+    "input": {
+      "event_id": "src-X",
+      "op": "open",
+      "id": "X",
+      "tape": "t2"
+    }
+  },
+  {
+    "db": "source",
+    "command": "reader",
+    "input": {
+      "event_id": "src-Y",
+      "op": "open",
+      "id": "Y",
+      "tape": "t2"
+    }
+  },
+  {
+    "db": "source",
+    "command": "frames",
+    "input": {
+      "event_id": "boundary-X",
+      "op": "play",
+      "id": "boundary-X",
+      "handle": "X"
+    }
+  },
+  {
+    "db": "source",
+    "command": "frames",
+    "input": {
+      "event_id": "boundary-Y",
+      "op": "play",
+      "id": "boundary-Y",
+      "handle": "Y"
+    }
+  },
+  {
+    "db": "source",
+    "command": "handoff",
+    "input": {
+      "event_id": "src-open",
+      "op": "handoff-open",
+      "id": "h1",
+      "target": "T",
+      "boundary": "boundary-A",
+      "boundary_frame": "P",
+      "handles": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "db": "source",
+    "command": "handoff",
+    "input": {
+      "event_id": "src-open-again",
+      "op": "handoff-open",
+      "id": "h1",
+      "target": "T",
+      "boundary": "boundary-A",
+      "boundary_frame": "P",
+      "handles": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "db": "source",
+    "command": "handoff",
+    "input": {
+      "event_id": "ind-open",
+      "op": "handoff-open",
+      "id": "i1",
+      "target": "T",
+      "boundary": "boundary-X",
+      "boundary_frame": "U",
+      "handles": [
+        "X",
+        "Y"
+      ]
+    }
+  },
+  {
+    "db": "source",
+    "command": "frames",
+    "input": {
+      "event_id": "frozen-A-play",
+      "op": "play",
+      "id": "frozen-A-play",
+      "handle": "A"
+    }
+  },
+  {
+    "db": "source",
+    "command": "frames",
+    "input": {
+      "event_id": "frozen-B-play",
+      "op": "play",
+      "id": "frozen-B-play",
+      "handle": "B"
+    }
+  },
+  {
+    "db": "source",
+    "command": "reader",
+    "input": {
+      "event_id": "frozen-A-seek",
+      "op": "seek",
+      "id": "A",
+      "position": 0
+    }
+  },
+  {
+    "db": "source",
+    "command": "frames",
+    "input": {
+      "event_id": "frozen-X-play",
+      "op": "play",
+      "id": "frozen-X-play",
+      "handle": "X"
+    }
+  },
+  {
+    "db": "source",
+    "command": "reader",
+    "input": {
+      "event_id": "frozen-X-seek",
+      "op": "seek",
+      "id": "X",
+      "position": 2
+    }
+  },
+  {
+    "db": "source",
+    "command": "frames",
+    "input": {
+      "event_id": "audit-boundary-A",
+      "op": "play",
+      "id": "audit-boundary-A",
+      "handle": "A"
+    }
+  },
+  {
+    "db": "source",
+    "command": "frames",
+    "input": {
+      "event_id": "boundary-A",
+      "op": "play",
+      "id": "boundary-A",
+      "handle": "A"
+    }
+  },
+  {
+    "db": "source",
+    "command": "frames",
+    "input": {
+      "event_id": "boundary-B",
+      "op": "play",
+      "id": "boundary-B",
+      "handle": "B"
+    }
+  },
+  {
+    "db": "source",
+    "command": "frames",
+    "input": {
+      "event_id": "boundary-X",
+      "op": "play",
+      "id": "boundary-X",
+      "handle": "X"
+    }
+  },
+  {
+    "db": "formal",
+    "command": "reader",
+    "input": {
+      "event_id": "f-t1",
+      "op": "tape",
+      "id": "t1",
+      "frames": [
+        "P",
+        "Q",
+        "R",
+        "S"
+      ]
+    }
+  },
+  {
+    "db": "formal",
+    "command": "reader",
+    "input": {
+      "event_id": "f-t2",
+      "op": "tape",
+      "id": "t2",
+      "frames": [
+        "U",
+        "V",
+        "W",
+        "Z"
+      ]
+    }
+  },
+  {
+    "db": "formal",
+    "command": "reader",
+    "input": {
+      "event_id": "f-T",
+      "op": "open",
+      "id": "T",
+      "tape": "t1"
+    }
+  },
+  {
+    "db": "formal",
+    "command": "reader",
+    "input": {
+      "event_id": "f-C",
+      "op": "open",
+      "id": "C",
+      "tape": "t1"
+    }
+  },
+  {
+    "db": "formal",
+    "command": "reader",
+    "input": {
+      "event_id": "f-C-seek",
+      "op": "seek",
+      "id": "C",
+      "position": 1
+    }
+  },
+  {
+    "db": "formal",
+    "command": "frames",
+    "input": {
+      "event_id": "f-before-A",
+      "op": "play",
+      "id": "f-before-A",
+      "handle": "A"
+    }
+  },
+  {
+    "db": "formal",
+    "command": "handoff",
+    "input": {
+      "event_id": "f-accept",
+      "op": "handoff-accept",
+      "id": "f-accept",
+      "ticket": {
+        "id": "h1",
+        "job": "formal",
+        "target": "T",
+        "boundary": "boundary-A",
+        "boundary_frame": "P",
+        "groups": [
+          {
+            "cursor": "A",
+            "tape": "t1",
+            "position": 1,
+            "handles": [
+              "A",
+              "B"
+            ]
+          }
+        ]
+      },
+      "job": "formal",
+      "reader": "R1"
+    }
+  },
+  {
+    "db": "formal",
+    "command": "handoff",
+    "input": {
+      "event_id": "f-ind-accept",
+      "op": "handoff-accept",
+      "id": "f-ind-accept",
+      "ticket": {
+        "id": "i1",
+        "job": "formal",
+        "target": "T",
+        "boundary": "boundary-X",
+        "boundary_frame": "U",
+        "groups": [
+          {
+            "cursor": "X",
+            "tape": "t2",
+            "position": 1,
+            "handles": [
+              "X"
+            ]
+          },
+          {
+            "cursor": "Y",
+            "tape": "t2",
+            "position": 1,
+            "handles": [
+              "Y"
+            ]
+          }
+        ]
+      },
+      "job": "formal",
+      "reader": "R2"
+    }
+  },
+  {
+    "db": "formal",
+    "command": "handoff",
+    "input": {
+      "event_id": "f-accept-retry",
+      "op": "handoff-accept",
+      "id": "f-accept-retry",
+      "ticket": {
+        "id": "h1",
+        "job": "formal",
+        "target": "T",
+        "boundary": "boundary-A",
+        "boundary_frame": "P",
+        "groups": [
+          {
+            "cursor": "A",
+            "tape": "t1",
+            "position": 1,
+            "handles": [
+              "A",
+              "B"
+            ]
+          }
+        ]
+      },
+      "job": "formal",
+      "reader": "R9"
+    }
+  },
+  {
+    "db": "formal",
+    "command": "frames",
+    "input": {
+      "event_id": "f-A",
+      "op": "play",
+      "id": "f-A",
+      "handle": "A"
+    }
+  },
+  {
+    "db": "formal",
+    "command": "frames",
+    "input": {
+      "event_id": "f-C1",
+      "op": "play",
+      "id": "f-C1",
+      "handle": "C"
+    }
+  },
+  {
+    "db": "formal",
+    "command": "frames",
+    "input": {
+      "event_id": "f-B",
+      "op": "play",
+      "id": "f-B",
+      "handle": "B"
+    }
+  },
+  {
+    "db": "formal",
+    "command": "frames",
+    "input": {
+      "event_id": "f-X",
+      "op": "play",
+      "id": "f-X",
+      "handle": "X"
+    }
+  },
+  {
+    "db": "formal",
+    "command": "frames",
+    "input": {
+      "event_id": "f-Y",
+      "op": "play",
+      "id": "f-Y",
+      "handle": "Y"
+    }
+  },
+  {
+    "db": "formal",
+    "command": "reader",
+    "input": {
+      "event_id": "f-B-rewind",
+      "op": "seek",
+      "id": "B",
+      "position": 0
+    }
+  },
+  {
+    "db": "formal",
+    "command": "frames",
+    "input": {
+      "event_id": "f-A2",
+      "op": "play",
+      "id": "f-A2",
+      "handle": "A"
+    }
+  },
+  {
+    "db": "formal",
+    "command": "frames",
+    "input": {
+      "event_id": "f-late-C",
+      "op": "play",
+      "id": "f-late-C",
+      "handle": "C"
+    }
+  },
+  {
+    "db": "formal",
+    "command": "frames",
+    "input": {
+      "event_id": "f-A",
+      "op": "play",
+      "id": "f-A",
+      "handle": "A"
+    }
+  },
+  {
+    "db": "formal",
+    "command": "reader",
+    "input": {
+      "event_id": "f-B-rewind",
+      "op": "seek",
+      "id": "B",
+      "position": 0
+    }
+  },
+  {
+    "db": "formal",
+    "command": "frames",
+    "input": {
+      "event_id": "f-A",
+      "op": "play",
+      "id": "f-A",
+      "handle": "B"
+    }
+  },
+  {
+    "db": "drill",
+    "command": "reader",
+    "input": {
+      "event_id": "d-t1",
+      "op": "tape",
+      "id": "t1",
+      "frames": [
+        "P",
+        "Q",
+        "R",
+        "S"
+      ]
+    }
+  },
+  {
+    "db": "drill",
+    "command": "reader",
+    "input": {
+      "event_id": "d-T",
+      "op": "open",
+      "id": "T",
+      "tape": "t1"
+    }
+  },
+  {
+    "db": "drill",
+    "command": "reader",
+    "input": {
+      "event_id": "d-C",
+      "op": "open",
+      "id": "C",
+      "tape": "t1"
+    }
+  },
+  {
+    "db": "drill",
+    "command": "reader",
+    "input": {
+      "event_id": "d-C-seek",
+      "op": "seek",
+      "id": "C",
+      "position": 1
+    }
+  },
+  {
+    "db": "drill",
+    "command": "frames",
+    "input": {
+      "event_id": "d-before-A",
+      "op": "play",
+      "id": "d-before-A",
+      "handle": "A"
+    }
+  },
+  {
+    "db": "drill",
+    "command": "handoff",
+    "input": {
+      "event_id": "d-accept",
+      "op": "handoff-accept",
+      "id": "d-accept",
+      "ticket": {
+        "id": "h1",
+        "job": "formal",
+        "target": "T",
+        "boundary": "boundary-A",
+        "boundary_frame": "P",
+        "groups": [
+          {
+            "cursor": "A",
+            "tape": "t1",
+            "position": 1,
+            "handles": [
+              "A",
+              "B"
+            ]
+          }
+        ]
+      },
+      "job": "drill",
+      "reader": "R1"
+    }
+  },
+  {
+    "db": "drill",
+    "command": "frames",
+    "input": {
+      "event_id": "d-A",
+      "op": "play",
+      "id": "d-A",
+      "handle": "A"
+    }
+  },
+  {
+    "db": "drill",
+    "command": "frames",
+    "input": {
+      "event_id": "d-C1",
+      "op": "play",
+      "id": "d-C1",
+      "handle": "C"
+    }
+  },
+  {
+    "db": "drill",
+    "command": "frames",
+    "input": {
+      "event_id": "d-B",
+      "op": "play",
+      "id": "d-B",
+      "handle": "B"
+    }
+  },
+  {
+    "db": "drill",
+    "command": "reader",
+    "input": {
+      "event_id": "d-B-rewind",
+      "op": "seek",
+      "id": "B",
+      "position": 0
+    }
+  },
+  {
+    "db": "drill",
+    "command": "frames",
+    "input": {
+      "event_id": "d-A2",
+      "op": "play",
+      "id": "d-A2",
+      "handle": "A"
+    }
+  },
+  {
+    "db": "drill",
+    "command": "frames",
+    "input": {
+      "event_id": "d-B2",
+      "op": "play",
+      "id": "d-B2",
+      "handle": "B"
+    }
+  }
+]
