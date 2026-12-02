@@ -8,6 +8,13 @@ CREATE TABLE IF NOT EXISTS qualification_rigs(id TEXT PRIMARY KEY, cells TEXT, p
 """
 
 
+def rotate(db, rig):
+    """Turn the carousel one cell on the real rig and spend one action."""
+    position = (rig['position'] + 1) % len(json.loads(rig['cells']))
+    db.execute('UPDATE qualification_rigs SET position=?, spent=spent+1 WHERE id=?', (position, rig['id']))
+    return position
+
+
 def handle(db, command):
     rig_id = command['id']
     if command['op'] == 'load':
@@ -22,7 +29,5 @@ def handle(db, command):
         rig = one(db, 'SELECT * FROM qualification_rigs WHERE id=?', (rig_id,))
         if not rig or rig['spent'] >= rig['capacity']:
             return {'decision': 'rig_denied'}
-        position = (rig['position'] + 1) % len(json.loads(rig['cells']))
-        db.execute('UPDATE qualification_rigs SET position=?, spent=spent+1 WHERE id=?', (position, rig_id))
-        return {'decision': 'rig_stepped', 'position': position}
+        return {'decision': 'rig_stepped', 'position': rotate(db, rig)}
     return {'decision': 'unknown_operation'}

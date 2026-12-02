@@ -1,0 +1,907 @@
+[
+  {
+    "command": "carousel",
+    "input": {
+      "event_id": "load-rig-p",
+      "op": "load",
+      "id": "rig-p",
+      "capacity": 3,
+      "cells": [
+        {
+          "target": "X",
+          "outcome": "p",
+          "stride": 1
+        },
+        {
+          "target": "blank",
+          "outcome": "idle",
+          "stride": 1
+        },
+        {
+          "target": "Y",
+          "outcome": "ok",
+          "stride": 1
+        },
+        {
+          "target": "Y",
+          "outcome": "busy",
+          "stride": 1
+        }
+      ]
+    }
+  },
+  {
+    "command": "carousel",
+    "input": {
+      "event_id": "load-rig-q",
+      "op": "load",
+      "id": "rig-q",
+      "capacity": 3,
+      "cells": [
+        {
+          "target": "X",
+          "outcome": "q",
+          "stride": 2
+        },
+        {
+          "target": "blank",
+          "outcome": "idle",
+          "stride": 1
+        },
+        {
+          "target": "Y",
+          "outcome": "ok",
+          "stride": 1
+        },
+        {
+          "target": "Y",
+          "outcome": "busy",
+          "stride": 1
+        }
+      ]
+    }
+  },
+  {
+    "command": "carousel",
+    "input": {
+      "event_id": "load-rig-op",
+      "op": "load",
+      "id": "rig-op",
+      "capacity": 3,
+      "cells": [
+        {
+          "target": "X",
+          "outcome": "p",
+          "stride": 1
+        },
+        {
+          "target": "blank",
+          "outcome": "idle",
+          "stride": 1
+        },
+        {
+          "target": "Y",
+          "outcome": "ok",
+          "stride": 1
+        },
+        {
+          "target": "Y",
+          "outcome": "busy",
+          "stride": 1
+        }
+      ]
+    }
+  },
+  {
+    "command": "carousel",
+    "input": {
+      "event_id": "load-rig-oq",
+      "op": "load",
+      "id": "rig-oq",
+      "capacity": 3,
+      "cells": [
+        {
+          "target": "X",
+          "outcome": "q",
+          "stride": 2
+        },
+        {
+          "target": "blank",
+          "outcome": "idle",
+          "stride": 1
+        },
+        {
+          "target": "Y",
+          "outcome": "ok",
+          "stride": 1
+        },
+        {
+          "target": "Y",
+          "outcome": "busy",
+          "stride": 1
+        }
+      ]
+    }
+  },
+  {
+    "command": "carousel",
+    "input": {
+      "event_id": "load-rig-stale",
+      "op": "load",
+      "id": "rig-stale",
+      "capacity": 3,
+      "cells": [
+        {
+          "target": "X",
+          "outcome": "p",
+          "stride": 1
+        },
+        {
+          "target": "blank",
+          "outcome": "idle",
+          "stride": 1
+        },
+        {
+          "target": "Y",
+          "outcome": "ok",
+          "stride": 1
+        },
+        {
+          "target": "Y",
+          "outcome": "busy",
+          "stride": 1
+        }
+      ]
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "issue-fixed-xy-rr",
+      "op": "issue",
+      "id": "fixed-xy-rr",
+      "kind": "fixed",
+      "candidates": [
+        {
+          "id": "p",
+          "cells": [
+            {
+              "target": "X",
+              "outcome": "p",
+              "stride": 1
+            },
+            {
+              "target": "blank",
+              "outcome": "idle",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "ok",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "busy",
+              "stride": 1
+            }
+          ]
+        },
+        {
+          "id": "q",
+          "cells": [
+            {
+              "target": "X",
+              "outcome": "q",
+              "stride": 2
+            },
+            {
+              "target": "blank",
+              "outcome": "idle",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "ok",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "busy",
+              "stride": 1
+            }
+          ]
+        }
+      ],
+      "ports": [
+        "X",
+        "Y"
+      ],
+      "budget": 3,
+      "sequence": [
+        "read",
+        "read"
+      ]
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "issue-fixed-xy-rsr",
+      "op": "issue",
+      "id": "fixed-xy-rsr",
+      "kind": "fixed",
+      "candidates": [
+        {
+          "id": "p",
+          "cells": [
+            {
+              "target": "X",
+              "outcome": "p",
+              "stride": 1
+            },
+            {
+              "target": "blank",
+              "outcome": "idle",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "ok",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "busy",
+              "stride": 1
+            }
+          ]
+        },
+        {
+          "id": "q",
+          "cells": [
+            {
+              "target": "X",
+              "outcome": "q",
+              "stride": 2
+            },
+            {
+              "target": "blank",
+              "outcome": "idle",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "ok",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "busy",
+              "stride": 1
+            }
+          ]
+        }
+      ],
+      "ports": [
+        "X",
+        "Y"
+      ],
+      "budget": 3,
+      "sequence": [
+        "read",
+        "step",
+        "read"
+      ]
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "issue-fixed-xy-rrr",
+      "op": "issue",
+      "id": "fixed-xy-rrr",
+      "kind": "fixed",
+      "candidates": [
+        {
+          "id": "p",
+          "cells": [
+            {
+              "target": "X",
+              "outcome": "p",
+              "stride": 1
+            },
+            {
+              "target": "blank",
+              "outcome": "idle",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "ok",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "busy",
+              "stride": 1
+            }
+          ]
+        },
+        {
+          "id": "q",
+          "cells": [
+            {
+              "target": "X",
+              "outcome": "q",
+              "stride": 2
+            },
+            {
+              "target": "blank",
+              "outcome": "idle",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "ok",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "busy",
+              "stride": 1
+            }
+          ]
+        }
+      ],
+      "ports": [
+        "X",
+        "Y"
+      ],
+      "budget": 3,
+      "sequence": [
+        "read",
+        "read",
+        "read"
+      ]
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "issue-fixed-x",
+      "op": "issue",
+      "id": "fixed-x",
+      "kind": "fixed",
+      "candidates": [
+        {
+          "id": "p",
+          "cells": [
+            {
+              "target": "X",
+              "outcome": "p",
+              "stride": 1
+            },
+            {
+              "target": "blank",
+              "outcome": "idle",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "ok",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "busy",
+              "stride": 1
+            }
+          ]
+        },
+        {
+          "id": "q",
+          "cells": [
+            {
+              "target": "X",
+              "outcome": "q",
+              "stride": 2
+            },
+            {
+              "target": "blank",
+              "outcome": "idle",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "ok",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "busy",
+              "stride": 1
+            }
+          ]
+        }
+      ],
+      "ports": [
+        "X"
+      ],
+      "budget": 3,
+      "sequence": [
+        "read"
+      ]
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "fixed-x-read",
+      "op": "advance",
+      "id": "fixed-x-read",
+      "order": "fixed-x",
+      "rig": "rig-p"
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "fixed-x-open",
+      "op": "open",
+      "id": "fixed-x-open",
+      "order": "fixed-x",
+      "port": "X",
+      "receipt": "fixed-x-read"
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "fixed-x-open-y",
+      "op": "open",
+      "id": "fixed-x-open-y",
+      "order": "fixed-x",
+      "port": "Y",
+      "receipt": "fixed-x-read"
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "issue-onsite-p",
+      "op": "issue",
+      "id": "onsite-p",
+      "kind": "onsite",
+      "candidates": [
+        {
+          "id": "p",
+          "cells": [
+            {
+              "target": "X",
+              "outcome": "p",
+              "stride": 1
+            },
+            {
+              "target": "blank",
+              "outcome": "idle",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "ok",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "busy",
+              "stride": 1
+            }
+          ]
+        },
+        {
+          "id": "q",
+          "cells": [
+            {
+              "target": "X",
+              "outcome": "q",
+              "stride": 2
+            },
+            {
+              "target": "blank",
+              "outcome": "idle",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "ok",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "busy",
+              "stride": 1
+            }
+          ]
+        }
+      ],
+      "ports": [
+        "X",
+        "Y"
+      ],
+      "budget": 3
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "onsite-p-1",
+      "op": "advance",
+      "id": "onsite-p-1",
+      "order": "onsite-p",
+      "rig": "rig-op"
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "onsite-p-2",
+      "op": "advance",
+      "id": "onsite-p-2",
+      "order": "onsite-p",
+      "rig": "rig-op"
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "onsite-p-3",
+      "op": "advance",
+      "id": "onsite-p-3",
+      "order": "onsite-p",
+      "rig": "rig-op"
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "onsite-p-open-x",
+      "op": "open",
+      "id": "onsite-p-open-x",
+      "order": "onsite-p",
+      "port": "X",
+      "receipt": "onsite-p-1"
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "onsite-p-open-y",
+      "op": "open",
+      "id": "onsite-p-open-y",
+      "order": "onsite-p",
+      "port": "Y",
+      "receipt": "onsite-p-3"
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "issue-onsite-q",
+      "op": "issue",
+      "id": "onsite-q",
+      "kind": "onsite",
+      "candidates": [
+        {
+          "id": "p",
+          "cells": [
+            {
+              "target": "X",
+              "outcome": "p",
+              "stride": 1
+            },
+            {
+              "target": "blank",
+              "outcome": "idle",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "ok",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "busy",
+              "stride": 1
+            }
+          ]
+        },
+        {
+          "id": "q",
+          "cells": [
+            {
+              "target": "X",
+              "outcome": "q",
+              "stride": 2
+            },
+            {
+              "target": "blank",
+              "outcome": "idle",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "ok",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "busy",
+              "stride": 1
+            }
+          ]
+        }
+      ],
+      "ports": [
+        "X",
+        "Y"
+      ],
+      "budget": 3
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "onsite-q-1",
+      "op": "advance",
+      "id": "onsite-q-1",
+      "order": "onsite-q",
+      "rig": "rig-oq"
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "onsite-q-2",
+      "op": "advance",
+      "id": "onsite-q-2",
+      "order": "onsite-q",
+      "rig": "rig-oq"
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "onsite-q-open-x",
+      "op": "open",
+      "id": "onsite-q-open-x",
+      "order": "onsite-q",
+      "port": "X",
+      "receipt": "onsite-q-1"
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "onsite-q-open-y",
+      "op": "open",
+      "id": "onsite-q-open-y",
+      "order": "onsite-q",
+      "port": "Y",
+      "receipt": "onsite-q-2"
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "issue-held-dead",
+      "op": "issue",
+      "id": "held-dead",
+      "kind": "onsite",
+      "candidates": [
+        {
+          "id": "p",
+          "cells": [
+            {
+              "target": "X",
+              "outcome": "p",
+              "stride": 1
+            },
+            {
+              "target": "blank",
+              "outcome": "idle",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "ok",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "busy",
+              "stride": 1
+            }
+          ]
+        },
+        {
+          "id": "dead-p",
+          "cells": [
+            {
+              "target": "X",
+              "outcome": "p",
+              "stride": 1
+            },
+            {
+              "target": "blank",
+              "outcome": "idle",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "busy",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "busy",
+              "stride": 1
+            }
+          ]
+        }
+      ],
+      "ports": [
+        "X",
+        "Y"
+      ],
+      "budget": 3
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "held-advance",
+      "op": "advance",
+      "id": "held-advance",
+      "order": "held-dead",
+      "rig": "rig-stale"
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "issue-stale",
+      "op": "issue",
+      "id": "stale-order",
+      "kind": "onsite",
+      "candidates": [
+        {
+          "id": "p",
+          "cells": [
+            {
+              "target": "X",
+              "outcome": "p",
+              "stride": 1
+            },
+            {
+              "target": "blank",
+              "outcome": "idle",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "ok",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "busy",
+              "stride": 1
+            }
+          ]
+        },
+        {
+          "id": "q",
+          "cells": [
+            {
+              "target": "X",
+              "outcome": "q",
+              "stride": 2
+            },
+            {
+              "target": "blank",
+              "outcome": "idle",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "ok",
+              "stride": 1
+            },
+            {
+              "target": "Y",
+              "outcome": "busy",
+              "stride": 1
+            }
+          ]
+        }
+      ],
+      "ports": [
+        "X",
+        "Y"
+      ],
+      "budget": 3
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "stale-1",
+      "op": "advance",
+      "id": "stale-1",
+      "order": "stale-order",
+      "rig": "rig-stale"
+    }
+  },
+  {
+    "command": "carousel",
+    "input": {
+      "event_id": "stale-intruder-step",
+      "op": "step",
+      "id": "rig-stale"
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "stale-2",
+      "op": "advance",
+      "id": "stale-2",
+      "order": "stale-order",
+      "rig": "rig-stale"
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "stale-open-x",
+      "op": "open",
+      "id": "stale-open-x",
+      "order": "stale-order",
+      "port": "X",
+      "receipt": "stale-1"
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "stale-theft-open",
+      "op": "open",
+      "id": "stale-theft-open",
+      "order": "onsite-p",
+      "port": "X",
+      "receipt": "stale-1"
+    }
+  },
+  {
+    "command": "qualification",
+    "input": {
+      "event_id": "bare-read-stale",
+      "op": "read",
+      "id": "bare-read-stale",
+      "rig": "rig-stale"
+    }
+  },
+  {
+    "command": "qualification_order",
+    "input": {
+      "event_id": "bare-receipt-open",
+      "op": "open",
+      "id": "bare-receipt-open",
+      "order": "onsite-q",
+      "port": "X",
+      "receipt": "bare-read-stale"
+    }
+  }
+]
